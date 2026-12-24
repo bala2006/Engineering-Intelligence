@@ -205,3 +205,18 @@ fn deep_registry_preserves_order_and_first_failure() {
         .join()
         .unwrap();
 }
+
+#[test]
+fn critical_path_is_discoverable_without_conflating_telemetry() {
+    let page =
+        query("shortlist --query critical --query path --query tracing --query spans").unwrap();
+    assert_eq!(
+        page.get("candidates").unwrap().as_object().unwrap()[0].0,
+        "performance-profiling"
+    );
+    let telemetry = query("shortlist --query telemetry --query alerts --query objectives").unwrap();
+    assert_eq!(
+        telemetry.get("candidates").unwrap().as_object().unwrap()[0].0,
+        "ops-observability"
+    );
+}

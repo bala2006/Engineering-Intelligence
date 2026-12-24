@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 254" role="img" aria-labelledby="title desc">
+<title id="title">Skill selection on 20 engineering issues</title>
+<desc id="desc">The expected skill was listed first on 5 of 20 issues in 1.1 and 16 in 1.2. The model selected it on 16 of 20 issues in 1.1 and 19 in 1.2.</desc>
+<rect width="800" height="254" rx="12" fill="#f5f8fb"/>
+<g font-family="system-ui, sans-serif" font-size="15" fill="#132d43">
+<text x="24" y="32" font-size="18" font-weight="700">Skill selection on 20 issues</text>
+<rect x="535" y="19" width="16" height="14" rx="3" fill="#64748b"/><text x="560" y="32">v1.1</text>
+<rect x="637" y="19" width="16" height="14" rx="3" fill="#007768"/><text x="662" y="32">v1.2</text>
+<path d="M220 66v156 M345 66v156 M470 66v156 M595 66v156 M720 66v156" stroke="#d8e1e9"/>
+<g fill="#42586c" text-anchor="middle" font-size="13">
+<text x="220" y="58">0%</text><text x="345" y="58">25%</text><text x="470" y="58">50%</text><text x="595" y="58">75%</text><text x="720" y="58">100%</text>
+</g>
+<g font-weight="600">
+<text x="24" y="106">Correct first result</text>
+<text x="24" y="192">Correct AI choice</text>
+<rect x="220" y="75" width="125" height="23" rx="3" fill="#64748b"/>
+<rect x="220" y="103" width="400" height="23" rx="3" fill="#007768"/>
+<rect x="220" y="161" width="400" height="23" rx="3" fill="#64748b"/>
+<rect x="220" y="189" width="475" height="23" rx="3" fill="#007768"/>
+<text x="354" y="92">25%</text><text x="629" y="120">80%</text>
+<text x="629" y="178">80%</text><text x="704" y="206">95%</text>
+</g>
+<text x="24" y="239" font-size="13" fill="#42586c">Each issue had one expected specialist. The model saw descriptions with the answer key withheld.</text>
+</g></svg>
