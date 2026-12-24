@@ -1,0 +1,36 @@
+name: Rust
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - run: cargo test --locked --offline --no-fail-fast
+      - run: cargo build --release --locked --offline
+      - run: cargo run --release --locked --offline -- validate
+      - name: Install in a minimal OS without Python
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD:/ei:ro" debian:bookworm-slim sh -ec '
+            if command -v python || command -v python3; then exit 1; fi
+            mkdir /project
+            ei=/ei/target/release/ei
+            "$ei" install --target /project --harness codex
+            "$ei" verify --target /project
+            /project/.engineering-intelligence/bin/ei registry get software-rust
+            "$ei" uninstall --target /project
+            test -z "$(ls -A /project)"
+          '

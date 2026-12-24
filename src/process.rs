@@ -110,15 +110,16 @@ mod tests {
 
     #[test]
     fn kills_a_process_that_exceeds_its_limit() {
-        let mut command = if cfg!(windows) {
-            let mut command = Command::new("ping");
-            command.args(["-n", "30", "127.0.0.1"]);
-            command
-        } else {
-            let mut command = Command::new("sleep");
-            command.arg("30");
-            command
-        };
+        const MARKER: &str = "EI_TIMEOUT_TEST_CHILD";
+        if std::env::var_os(MARKER).is_some() {
+            std::thread::sleep(Duration::from_secs(30));
+            return;
+        }
+        let mut command = Command::new(std::env::current_exe().unwrap());
+        command.env(MARKER, "1").args([
+            "--exact",
+            "process::tests::kills_a_process_that_exceeds_its_limit",
+        ]);
         let start = Instant::now();
         let error = output(&mut command, Duration::from_millis(200)).unwrap_err();
         assert_eq!(error.kind(), ErrorKind::TimedOut);

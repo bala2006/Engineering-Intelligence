@@ -1,34 +1,54 @@
 //! Case folding and word extraction for trigger matching.
 
-/// Lowercase plus every full case folding that yields an ASCII letter, and the final sigma.
-/// Triggers are ASCII, so the remaining Unicode foldings cannot change a match.
-pub fn casefold(text: &str) -> String {
-    let mut output = String::with_capacity(text.len());
-    for ch in text.chars() {
-        output.push_str(match ch {
-            '\u{df}' | '\u{1e9e}' => "ss",
-            '\u{149}' => "\u{2bc}n",
-            '\u{17f}' => "s",
-            '\u{1f0}' => "j\u{30c}",
-            '\u{3c2}' => "\u{3c3}",
-            '\u{1e96}' => "h\u{331}",
-            '\u{1e97}' => "t\u{308}",
-            '\u{1e98}' => "w\u{30a}",
-            '\u{1e99}' => "y\u{30a}",
-            '\u{1e9a}' => "a\u{2be}",
-            '\u{fb00}' => "ff",
-            '\u{fb01}' => "fi",
-            '\u{fb02}' => "fl",
-            '\u{fb03}' => "ffi",
-            '\u{fb04}' => "ffl",
-            '\u{fb05}' | '\u{fb06}' => "st",
-            _ => {
-                output.extend(ch.to_lowercase());
-                continue;
+use std::collections::HashMap;
+use std::sync::LazyLock;
+
+#[derive(Default)]
+struct Unicode {
+    ranges: Vec<(u32, u32)>,
+    folds: HashMap<char, &'static str>,
+}
+
+static TABLE: LazyLock<Unicode> = LazyLock::new(|| {
+    let mut table = Unicode::default();
+    for line in include_str!("words.txt").lines().skip(1) {
+        let mut parts = line.split(' ');
+        let kind = parts.next().unwrap();
+        let start = parts.next().unwrap().parse().unwrap();
+        let value = parts.next().unwrap();
+        match kind {
+            "R" => table.ranges.push((start, value.parse().unwrap())),
+            "F" => {
+                table.folds.insert(char::from_u32(start).unwrap(), value);
             }
-        });
+            _ => panic!("invalid Unicode snapshot"),
+        }
     }
-    output
+    table
+});
+
+pub fn casefold(text: &str) -> String {
+    if text.is_ascii() {
+        return text.to_ascii_lowercase();
+    }
+    let mut out = String::with_capacity(text.len());
+    for ch in text.chars() {
+        if let Some(fold) = TABLE.folds.get(&ch) {
+            out.push_str(fold)
+        } else {
+            out.push(ch)
+        }
+    }
+    out
+}
+
+fn alphanumeric(ch: char) -> bool {
+    if ch.is_ascii() {
+        return ch.is_ascii_alphanumeric();
+    }
+    let n = ch as u32;
+    let i = TABLE.ranges.partition_point(|&(_, end)| end <= n);
+    TABLE.ranges.get(i).is_some_and(|&(start, _)| start <= n)
 }
 
 /// Accented Latin letters belong to the word around them.
@@ -44,11 +64,11 @@ pub fn words(text: &str) -> Vec<String> {
     let folded = casefold(text);
     let mut result = Vec::new();
     let mut rest = folded.as_str();
-    while let Some(start) = rest.find(char::is_alphanumeric) {
+    while let Some(start) = rest.find(alphanumeric) {
         rest = &rest[start..];
         let latin = rest.starts_with(is_latin);
         let mut end = rest
-            .find(|ch: char| !ch.is_alphanumeric() || is_latin(ch) != latin)
+            .find(|ch: char| !alphanumeric(ch) || is_latin(ch) != latin)
             .unwrap_or(rest.len());
         if rest[end..].starts_with("++") {
             end += 2;
@@ -98,4 +118,19 @@ mod tests {
         );
         assert_eq!(words("r\u{e9}sum\u{e9}s"), ["r\u{e9}sum\u{e9}s"]);
     }
+}
+
+#[test]
+fn unicode_15_snapshot_matches_all_scalar_values() {
+    // Independent Unicode 15 baseline: one alnum byte, UTF-8 full fold and NUL per scalar.
+    let mut bytes = Vec::new();
+    for ch in (0..=0x10ffff).filter_map(char::from_u32) {
+        bytes.push(alphanumeric(ch) as u8);
+        bytes.extend(casefold(&ch.to_string()).bytes());
+        bytes.push(0);
+    }
+    assert_eq!(
+        crate::sha256::hex(&bytes),
+        "ce648fb115d94548ae7d2072555bd762f57103e15e749815d798c5d2c335f20d"
+    );
 }

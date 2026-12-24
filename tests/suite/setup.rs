@@ -322,7 +322,7 @@ fn the_real_checkout_works_from_the_command_line() {
         "codex",
     ]));
     assert!(
-        installed.contains("Installed and verified 207 files"),
+        installed.contains("Installed and verified 210 files"),
         "{installed}"
     );
     assert!(stdout(&ei(&["verify", "--target", "project"])).contains("Verified"));

@@ -15,3 +15,7 @@ Owning the extracted field separately simplifies independent mutation at the cos
 After the repair, exercise vector growth, source destruction and both kinds of assignment. Verify field text and documented invalidation behavior without dereferencing expired views in tests.
 
 [C++ draft on string views](https://eel.is/c++draft/string.view) · [C++ object lifetime](https://eel.is/c++draft/basic.life)
+
+## Boundary case
+
+A session acquires a file, then registers a callback that can throw. Closing the file only in the session destructor leaks it on failed construction. Declare a file owner before a registration owner so registration tears down first. If registration itself can publish before throwing, its implementation needs a rollback guard or an atomic contract. Inject faults before acquisition, after file acquisition and after registration. Expect zero live callbacks and the original handle count each time. Repeat while replacing a live session. If replacement promised an unchanged old session on failure, check the old callback still works.

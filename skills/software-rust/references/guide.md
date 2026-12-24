@@ -17,3 +17,7 @@ For a hot parser with many rejected records, validate the borrowed-or-owned valu
 Changing the return lifetime to `'static` cannot make a reused buffer permanent. Demonstrate the boundary with a consumer that clears the input immediately after successful enqueue. Read the queued name after processing a much larger record. Verify exact contents, malformed escape errors and no queued item for rejected input. Compare allocation counts across realistic acceptance rates before retaining the extra interface complexity.
 
 [Rust lifetime relationships](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html) · [Rust clone-on-write semantics](https://doc.rust-lang.org/std/borrow/enum.Cow.html)
+
+## Boundary case
+
+A future awaited before the caller reuses its buffer may borrow the input, even across suspension. A detached queue with a static item bound cannot retain that local borrow. Moving a reference into a closure moves the reference alone. Compare copying a 16-byte name with retaining a shared 8 MiB input per distinct pending record. At 128 such records the latter can pin 1 GiB. Measure retained allocation sizes when the consumer stalls and after cancellation. Repeat with 128 names sharing one allocation. Counting the same allocation 128 times reverses the cost argument.

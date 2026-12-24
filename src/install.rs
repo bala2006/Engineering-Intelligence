@@ -18,7 +18,13 @@ const BINARY: &str = if cfg!(windows) {
 } else {
     ".engineering-intelligence/bin/ei"
 };
-const ROOT_FILES: [&str; 4] = ["ENGINEERING.md", "POLICY.md", "catalog.json", "LICENSE"];
+const ROOT_FILES: [&str; 5] = [
+    "SKILL.md",
+    "ENGINEERING.md",
+    "POLICY.md",
+    "catalog.json",
+    "LICENSE",
+];
 
 #[derive(Debug)]
 pub struct Harness {
@@ -429,13 +435,57 @@ impl Setup {
             String::from_utf8(output.stdout).map_err(|error| error.to_string())
         };
         run(&["validate"])?;
-        let plan = json::parse(&run(&["route", "--json", "debug a regression"])?)?;
-        let skills = plan.get("skills").and_then(Value::as_array).unwrap_or(&[]);
+        let master = fs::read_to_string(self.target.join(RUNTIME).join("SKILL.md"))
+            .map_err(|e| e.to_string())?;
+        if ![
+            "name: engineering-intelligence",
+            "POLICY.md",
+            "registry discover",
+            "registry get",
+        ]
+        .iter()
+        .all(|key| master.contains(key))
+        {
+            return Err("invalid master skill".into());
+        }
+        let candidates = json::parse(&run(&[
+            "registry",
+            "discover",
+            "--domain",
+            "debugging",
+            "--query",
+            "root-cause",
+        ])?)?;
+        if !candidates
+            .get("data")
+            .and_then(|d| d.get("candidates"))
+            .and_then(Value::as_array)
+            .is_some_and(|v| {
+                v.iter().any(|item| {
+                    item.get("id").and_then(Value::as_str) == Some("debugging-root-cause")
+                })
+            })
+        {
+            return Err("registry discovery failed".into());
+        }
+        let plan = json::parse(&run(&["registry", "resolve", "debugging-root-cause"])?)?;
+        let skills = plan.get("data").and_then(Value::as_array).unwrap_or(&[]);
         if !skills.contains(&Value::from("debugging-root-cause")) {
-            return Err("route did not select debugging-root-cause".into());
+            return Err("registry did not resolve debugging-root-cause".into());
         }
         let policy = regular(&self.target.join(RUNTIME).join("POLICY.md"))?;
-        let loaded = run(&["load", "debug a regression"])?.into_bytes();
+        let docs = json::parse(&run(&["registry", "get", "debugging-root-cause"])?)?;
+        if docs
+            .get("data")
+            .and_then(Value::as_array)
+            .and_then(|items| items.last())
+            .and_then(|doc| doc.get("content"))
+            .and_then(Value::as_str)
+            .is_none_or(str::is_empty)
+        {
+            return Err("registry returned no instructions".into());
+        }
+        let loaded = run(&["load", "--skill", "debugging-root-cause"])?.into_bytes();
         let marker = b"skills/debugging-root-cause/SKILL.md";
         if !loaded.starts_with(policy.trim_ascii())
             || !loaded.windows(marker.len()).any(|part| part == marker)
@@ -564,7 +614,7 @@ impl Setup {
         let harness = self.inspect(false)?.harness;
         self.smoke()?;
         activation(harness);
-        println!("Verified local files, validation, route and load.");
+        println!("Verified local files, master, discovery, dependencies and retrieval.");
         Ok(harness.name)
     }
 

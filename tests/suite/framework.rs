@@ -21,6 +21,7 @@ pub fn create(parent: &Path) -> PathBuf {
     fs::create_dir_all(skill.join("references")).unwrap();
     fs::create_dir_all(root.join("adapters")).unwrap();
     for file in [
+        "SKILL.md",
         "ENGINEERING.md",
         "POLICY.md",
         "LICENSE",

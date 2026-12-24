@@ -87,7 +87,7 @@ fn help_version_and_listings_describe_the_library() {
     assert_eq!(games.lines().count(), 16);
     assert!(games.lines().all(|line| line.starts_with("game-")));
     let validated = stdout(&ei(&["validate"]));
-    assert_eq!(validated, "Validated 100 skills in 20 domains.\n");
+    assert_eq!(validated, "Validated 101 skills in 20 domains.\n");
 }
 
 #[test]
@@ -95,7 +95,7 @@ fn audit_reports_old_and_future_reviews_with_a_status() {
     let old = ei(&["audit", "--as-of", "2200-01-01"]);
     assert_eq!(old.status.code(), Some(1));
     let due = json::parse(std::str::from_utf8(&old.stdout).unwrap()).unwrap();
-    assert_eq!(due.as_object().unwrap().len(), 100);
+    assert_eq!(due.as_object().unwrap().len(), 101);
     let future = ei(&["audit", "--as-of", "2000-01-01"]);
     assert_eq!(future.status.code(), Some(1));
     let distant = ["audit", "--as-of", "2200-01-01", "--days", "100000"];

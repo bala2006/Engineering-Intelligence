@@ -121,6 +121,7 @@
     ],
     "software": [
       "software-algorithms",
+      "software-cli",
       "software-compilers",
       "software-contracts",
       "software-cpp",
@@ -566,15 +567,15 @@
         "data warehouse"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reviewed": "2026-12-24",
       "body": {
-        "sha256": "66098475be422243ce5e0d91ce2156e25e2284017247e774f4497f9b30971cb1",
-        "bytes": 1131
+        "sha256": "c7237c61ac47000ac9a3c7d865968e66a92b404ff120588b1a543ecc6ad84156",
+        "bytes": 1296
       },
       "guide": {
-        "sha256": "09676ddd564f5248bee188ad6450fc9623892706c7ab45c3b9372a8a7d018742",
-        "bytes": 1844
+        "sha256": "90ea967d505a59717a5d7137d5ea78e7c5389e4ed86b479bb00905418f83bf03",
+        "bytes": 2518
       }
     },
     "data-queries": {
@@ -1854,15 +1855,15 @@
         "packet loss"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reviewed": "2026-12-24",
       "body": {
-        "sha256": "750d6949c1229af1a7a496ac6637e95c05cc67825c11aa37d0fb19b26bd4ecf6",
-        "bytes": 1111
+        "sha256": "e3c2fa21d81d905e35d4cf92f933c6289533f718c95c6c6287f7412f07e2c62c",
+        "bytes": 1272
       },
       "guide": {
-        "sha256": "5f536b8352b0631540a51b1cbde187ef3105c239d5eca43fc534002121c72822",
-        "bytes": 1726
+        "sha256": "e03dd12a8c80246ce014f8ef6411558e4435e409ee16d3e9ceecbd1766d1d794",
+        "bytes": 2359
       }
     },
     "ops-containers": {
@@ -2524,6 +2525,31 @@
         "bytes": 1194
       }
     },
+    "software-cli": {
+      "description": "Design command line interfaces and portable subprocess contracts. Use for exit status, shell quoting, pipes, output formats and cancellation.",
+      "domain": "software",
+      "triggers": [
+        "command line interface",
+        "CLI flags",
+        "exit code",
+        "subprocess",
+        "stdout",
+        "stderr",
+        "broken pipe",
+        "argument parser"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "d1571867ff554c7effbe74b5068285a4ab258d5f3fb7b91f038095e343b74461",
+        "bytes": 1011
+      },
+      "guide": {
+        "sha256": "06b07ef7109e7daa7ab5612edb22b260606cda56fe2b888493f75040bf614975",
+        "bytes": 1124
+      }
+    },
     "software-compilers": {
       "description": "Specify parsing, semantic analysis and code generation. Use when extending a language, implementing a compiler or tracing incorrect generated behavior across intermediate representations.",
       "domain": "software",
@@ -2545,15 +2571,15 @@
         "compilers"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reviewed": "2026-12-24",
       "body": {
-        "sha256": "20dcf1bcb52447c811256e793fedc713fe391241ec1bd7ef5c7d6df044bf92a6",
-        "bytes": 1333
+        "sha256": "8a818324764f322fd90fd13669991eb15817a23a50cc2e6dc6dcc49328d552a5",
+        "bytes": 1508
       },
       "guide": {
-        "sha256": "f232791bdf82bbd00ca1e212bf7fe2f5f218e834cef0244f5aa3ae80c61c061d",
-        "bytes": 1760
+        "sha256": "885c6d1902f43cadcce3a70c9c5ebd2e2f319aef119b797d8e9740f9195fb017",
+        "bytes": 2340
       }
     },
     "software-contracts": {
@@ -2603,15 +2629,15 @@
         "c++ lifetime"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reviewed": "2026-12-24",
       "body": {
-        "sha256": "621a8769366f03915a6178993cdad494b6ee2450c3d2645c5d79919a93a21acc",
-        "bytes": 1402
+        "sha256": "db2484f18b3c12bb3d53276a51a60bacc52dcae134058ee7d8f172a8c5a7052b",
+        "bytes": 1563
       },
       "guide": {
-        "sha256": "982952bf39c1ce8158639c940a3786195d79377a92081d3081af9e3404376924",
-        "bytes": 1583
+        "sha256": "7635d95d67736fd8c0e517b6237be4e05248c35b842b03063944dbc8f9369498",
+        "bytes": 2237
       }
     },
     "software-graphs": {
@@ -2687,15 +2713,15 @@
         "cargo build"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reviewed": "2026-12-24",
       "body": {
-        "sha256": "b922ddb60037dfb39af0796a3aaed077d832170abec21c6b80dd4bf724351507",
-        "bytes": 1373
+        "sha256": "605086ad4ac1b20aa0b957233196821e34169e9c76c6792f3cca5cb04d5d7958",
+        "bytes": 1525
       },
       "guide": {
-        "sha256": "cc48a51adcfe11a0ec48ffa5d9688af18e84ce3bcce6c77121da57b364563a57",
-        "bytes": 1700
+        "sha256": "04723dd4fda9a67f940a93a8b4fe929ca18ea1ffaf0104addd99c3bc69430562",
+        "bytes": 2292
       }
     },
     "software-typescript": {
@@ -2768,15 +2794,15 @@
         "bare metal"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reviewed": "2026-12-24",
       "body": {
-        "sha256": "7ac1d534f341e855356b25aa82eeb68878e3271278d98a94a7f3272311a2bef5",
-        "bytes": 1106
+        "sha256": "f291fd8e2677fbc700892447343321b63a9afe8efe64b72d3f4650804e644f3d",
+        "bytes": 1263
       },
       "guide": {
-        "sha256": "ca1542c34c29dd4fc2ae0973249a84ccc6a76e37706257632b9935a29d0078e5",
-        "bytes": 1815
+        "sha256": "276f64719aed0e559c82f53f1d937bb32c895dd70950e07d8b230dc05b1207de",
+        "bytes": 2446
       }
     },
     "systems-gpu": {

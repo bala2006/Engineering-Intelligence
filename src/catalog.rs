@@ -256,7 +256,7 @@ pub fn build(root: &Path) -> Result<Catalog, String> {
     })
 }
 
-fn compile(root: &Path, name: &str) -> Result<Skill, String> {
+pub(crate) fn compile(root: &Path, name: &str) -> Result<Skill, String> {
     let document = unpack(&read(root, &format!("skills/{name}/SKILL.md"))?)?;
     let guide = read(root, &format!("skills/{name}/references/guide.md"))?;
     let guide = guide.trim();
@@ -399,7 +399,7 @@ mod tests {
     fn checked_in_catalog_is_exactly_what_the_sources_compile_to() {
         let root = Path::new(ROOT);
         let catalog = validate(root).unwrap();
-        assert_eq!((catalog.skills.len(), catalog.domains.len()), (100, 20));
+        assert_eq!((catalog.skills.len(), catalog.domains.len()), (101, 20));
         assert_eq!(load(root).unwrap(), catalog);
         assert_eq!(read(root, "catalog.json").unwrap(), to_text(&catalog));
     }

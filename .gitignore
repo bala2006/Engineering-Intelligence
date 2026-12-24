@@ -8,5 +8,7 @@ dist/
 .DS_Store
 *.egg-info/
 .pytest_cache/
+/target/
+/.idea/
 .env
 .env.*

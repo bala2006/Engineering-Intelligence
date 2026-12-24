@@ -5,7 +5,7 @@ metadata:
   domain: "software"
   triggers: "rust|rustc|cargo test|rust crate|borrow checker|rust lifetimes|rust ownership|rust traits|rust borrow|rust async|trait bounds|borrowed value|rust generics|cargo build"
   requires: ""
-  version: "1.0.0"
+  version: "1.1.0"
   reviewed: "2026-12-24"
 ---
 
@@ -16,5 +16,7 @@ metadata:
 3. For mutable conflicts, split independent fields, finish a read before mutation or collect intended edits for a later pass. Check whether changing operation order alters semantics. Avoid adding runtime borrow checks or locks solely to satisfy compilation.
 4. Keep trait bounds limited to operations the implementation needs. Distinguish expected absence from failure and preserve actionable error context through conversions. Audit values retained across asynchronous suspension.
 5. Compile representative consumers under supported feature combinations. Test empty input, repeated mutation and error cleanup. Compare allocation counts and retained bytes before accepting a more complex borrowing interface.
+
+Separate crossing a suspension point from escaping the owner's lifetime. Check actual executor bounds and how long a shared allocation remains pinned.
 
 [Worked example and verification](references/guide.md)
