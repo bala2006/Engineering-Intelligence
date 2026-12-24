@@ -1,0 +1,269 @@
+[
+  {
+    "trial": "build-plan-compact",
+    "stages": [
+      {
+        "stage": "scope",
+        "prompt_bytes": 4606,
+        "input_tokens": 17045,
+        "cached_input_tokens": 15744,
+        "output_tokens": 85
+      },
+      {
+        "stage": "choose",
+        "prompt_bytes": 5419,
+        "input_tokens": 17203,
+        "cached_input_tokens": 0,
+        "output_tokens": 7
+      },
+      {
+        "stage": "solve",
+        "prompt_bytes": 7978,
+        "input_tokens": 17759,
+        "cached_input_tokens": 11136,
+        "output_tokens": 1293
+      }
+    ],
+    "responses": [
+      {
+        "response": "bundle",
+        "bytes": 2150,
+        "wall_us": 38774
+      },
+      {
+        "response": "candidates",
+        "bytes": 815,
+        "wall_us": 27855
+      },
+      {
+        "response": "master",
+        "bytes": 3572,
+        "wall_us": 30990
+      }
+    ],
+    "loaded_ids": [
+      "software-algorithms",
+      "software-graphs"
+    ],
+    "submission_sha256": "2784f60196a1d63fbd4ef5453046f8e0ae307595db890a04ba4768e284699eed",
+    "passed": 6
+  },
+  {
+    "trial": "build-plan-control",
+    "stages": [
+      {
+        "stage": "scope",
+        "prompt_bytes": 1002,
+        "input_tokens": 16377,
+        "cached_input_tokens": 0,
+        "output_tokens": 67
+      },
+      {
+        "stage": "choose",
+        "prompt_bytes": 1065,
+        "input_tokens": 16386,
+        "cached_input_tokens": 15744,
+        "output_tokens": 98
+      },
+      {
+        "stage": "solve",
+        "prompt_bytes": 2615,
+        "input_tokens": 16744,
+        "cached_input_tokens": 15744,
+        "output_tokens": 1050
+      }
+    ],
+    "responses": [],
+    "loaded_ids": [],
+    "submission_sha256": "217c999fc07a907e5d4cc5d06e6bc6f4acb70d94600bf5530f7586a5a01aeb12",
+    "passed": 6
+  },
+  {
+    "trial": "build-plan-merged",
+    "stages": [
+      {
+        "stage": "scope",
+        "prompt_bytes": 6347,
+        "input_tokens": 17411,
+        "cached_input_tokens": 0,
+        "output_tokens": 70
+      },
+      {
+        "stage": "choose",
+        "prompt_bytes": 6906,
+        "input_tokens": 17536,
+        "cached_input_tokens": 0,
+        "output_tokens": 57
+      },
+      {
+        "stage": "solve",
+        "prompt_bytes": 10304,
+        "input_tokens": 18249,
+        "cached_input_tokens": 0,
+        "output_tokens": 1365
+      }
+    ],
+    "responses": [
+      {
+        "response": "bundle",
+        "bytes": 2174,
+        "wall_us": 47364
+      },
+      {
+        "response": "candidates",
+        "bytes": 543,
+        "wall_us": 29668
+      },
+      {
+        "response": "master",
+        "bytes": 5000,
+        "wall_us": 42674
+      },
+      {
+        "response": "stats",
+        "bytes": 331,
+        "wall_us": 19551
+      }
+    ],
+    "loaded_ids": [
+      "performance-profiling",
+      "performance-measurement"
+    ],
+    "submission_sha256": "f4e1a712321527fa578ac44b05c8065d5123436cb696c6a4e9b911d9d983ae7e",
+    "passed": 6
+  },
+  {
+    "trial": "replay-compact",
+    "stages": [
+      {
+        "stage": "scope",
+        "prompt_bytes": 5079,
+        "input_tokens": 17133,
+        "cached_input_tokens": 15744,
+        "output_tokens": 15
+      },
+      {
+        "stage": "choose",
+        "prompt_bytes": 5670,
+        "input_tokens": 17253,
+        "cached_input_tokens": 15744,
+        "output_tokens": 10
+      },
+      {
+        "stage": "solve",
+        "prompt_bytes": 9958,
+        "input_tokens": 18114,
+        "cached_input_tokens": 15744,
+        "output_tokens": 960
+      }
+    ],
+    "responses": [
+      {
+        "response": "bundle",
+        "bytes": 3838,
+        "wall_us": 28664
+      },
+      {
+        "response": "candidates",
+        "bytes": 593,
+        "wall_us": 39299
+      },
+      {
+        "response": "master",
+        "bytes": 3572,
+        "wall_us": 30847
+      }
+    ],
+    "loaded_ids": [
+      "data-transactions",
+      "distributed-delivery",
+      "software-rust"
+    ],
+    "submission_sha256": "19fc95bc18d6d16fa5a799254e97a19a68760ffe8a1b230e62398f492cbcdbfc",
+    "passed": 7
+  },
+  {
+    "trial": "replay-control",
+    "stages": [
+      {
+        "stage": "scope",
+        "prompt_bytes": 1475,
+        "input_tokens": 16463,
+        "cached_input_tokens": 15744,
+        "output_tokens": 85
+      },
+      {
+        "stage": "choose",
+        "prompt_bytes": 1548,
+        "input_tokens": 16475,
+        "cached_input_tokens": 0,
+        "output_tokens": 90
+      },
+      {
+        "stage": "solve",
+        "prompt_bytes": 2886,
+        "input_tokens": 16798,
+        "cached_input_tokens": 15744,
+        "output_tokens": 879
+      }
+    ],
+    "responses": [],
+    "loaded_ids": [],
+    "submission_sha256": "0e3bcdf2fa4e772e3915c93581adec06f34bb4b98f25eb9640fff9f1c04d8772",
+    "passed": 7
+  },
+  {
+    "trial": "replay-merged",
+    "stages": [
+      {
+        "stage": "scope",
+        "prompt_bytes": 6820,
+        "input_tokens": 17495,
+        "cached_input_tokens": 15744,
+        "output_tokens": 5
+      },
+      {
+        "stage": "choose",
+        "prompt_bytes": 7376,
+        "input_tokens": 17622,
+        "cached_input_tokens": 15744,
+        "output_tokens": 7
+      },
+      {
+        "stage": "solve",
+        "prompt_bytes": 10668,
+        "input_tokens": 18325,
+        "cached_input_tokens": 15744,
+        "output_tokens": 994
+      }
+    ],
+    "responses": [
+      {
+        "response": "bundle",
+        "bytes": 2249,
+        "wall_us": 37873
+      },
+      {
+        "response": "candidates",
+        "bytes": 540,
+        "wall_us": 36507
+      },
+      {
+        "response": "master",
+        "bytes": 5000,
+        "wall_us": 30674
+      },
+      {
+        "response": "stats",
+        "bytes": 331,
+        "wall_us": 23673
+      }
+    ],
+    "loaded_ids": [
+      "data-transactions",
+      "distributed-delivery"
+    ],
+    "submission_sha256": "d541126b6f458fd82ade436dffb41c242a0a7c7915260167a5c73cd1586c6f71",
+    "passed": 7
+  }
+]
