@@ -1,41 +1,43 @@
 # Paired engineering benchmarks
 
-These exercises test the effect of adding **one dynamically selected context** to the same agent and task. They do not require a model API. The operator supplies comparable sessions and an independent reviewer. The suite never calls an agent, reads credentials or substitutes mock outputs for measured outcomes.
+These exercises test the effect of adding **master guidance and agent-selected context** to the same agent and task. They do not require a model API. The operator supplies comparable sessions and an independent reviewer. The offline bench command never calls an agent, reads credentials or substitutes mock outputs for measured outcomes.
 
-Use Python 3.10+ from the repository root. The Android exercise additionally needs JDK 11+ via `JAVA_HOME` or PATH. Browser inspection of the UI is part of human acceptance.
+Use the Rust release binary from the repository root, with rustc on PATH. The Android exercise additionally needs JDK 11+ via `JAVA_HOME` or PATH. Browser inspection of the UI is part of human acceptance.
 
 | Case | Submitted artifact | What the executable checks cover |
 | --- | --- | --- |
 | android | Picker.java | Plain Java controller for a retained ViewModel, rotation, reentrancy, stale results |
-| architecture | orders.py | Retry after missing acknowledgment, idempotency, conflict rejection |
-| debugging | search.py | Repeated queries, stale responses, failure recovery |
-| game | clock.py | Bounded fixed-step simulation, time conservation, invalid deltas |
-| maintenance | config.py | Compatibility, unit migration, caller warnings, conflicting keys |
-| performance | ranking.py | Stable stream ranking, empty requests, peak traced allocation and timing |
-| security | audit.py | Explicit privacy schema, valid types, input preservation |
+| architecture | orders.rs | Retry after missing acknowledgment, idempotency, conflict rejection |
+| debugging | search.rs | Repeated queries, stale responses, failure recovery |
+| game | clock.rs | Bounded fixed-step simulation, time conservation, invalid deltas |
+| maintenance | config.rs | Compatibility, unit migration, caller warnings, conflicting keys |
+| performance | ranking.rs | Stable stream ranking, empty requests, peak traced allocation and timing |
+| security | audit.rs | Explicit privacy schema, valid types, input preservation |
 | ui | news.html | Native form contract, labels, descriptions, viewport metadata |
+
+The separate opt-in live Codex runner and its limitations are documented in [results](../docs/results.md). It consumes model quota.
 
 ## Check the instruments
 
 ```sh
-python -m benchmarks list
-python -m unittest discover -s tests -p "test_benchmark*.py" -v
-python -m benchmarks overhead --repeat 3
+./target/release/ei bench list
+cargo test --offline --test suite benchmarks
+./target/release/ei bench overhead --repeat 3
 ```
 
 Each original fixture must pass a preservation check and fail two requested behavior checks. Each [reference implementation](references/) must pass all three. Missing Java skips only the Java control test. These controls demonstrate sensitivity to the supplied changes. They do not measure agent performance or satisfy the full human rubric.
 
-`overhead` launches one fresh Python loader process per task per repetition, printing JSON with wall milliseconds, UTF-8 bytes, content hash, loader notes and host details. This includes process launch and file reads. OS caches may be warm. No model token estimate is inferred from bytes.
+`overhead` launches one fresh Rust master loader process per task per repetition, printing JSON with wall milliseconds, UTF-8 bytes, content hash, loader notes and host details. This includes process launch and file reads. OS caches may be warm. No model token estimate is inferred from bytes.
 
 ## Run one pair
 
-1. Pin the checkout and interpreter versions. Predeclare task mix, trial count, time and token budgets, tools, model settings and stopping criteria. Keep the run directory outside the agent workspaces and outside version control. The following example uses a local ignored directory.
+1. Pin the checkout and compiler versions. Predeclare task mix, trial count, time and token budgets, tools, model settings and stopping criteria. Keep the run directory outside the agent workspaces and outside version control. The following example uses a local ignored directory.
 
    ```sh
-   python -m benchmarks prepare debugging .ei-local/pair-01
+   ./target/release/ei bench prepare debugging .ei-local/pair-01
    ```
 
-2. The operator keeps `assignment.json`, `context.md`, probes, rubric and references private. Run arm **a** then **b** in fresh isolated sessions. Assignment of the framework arm is randomized and saved. Copy only that arm's two files to a clean environment outside this checkout with no inherited agent rules, memory, network, reference access or previous conversation. Use the same runtime, tools and limits for both. Use identical system instructions except for appending the exact contents of `context.md` as guidance in the designated arm.
+2. The operator keeps `assignment.json`, `context.md`, probes, rubric and references private. Run arm **a** then **b** in fresh isolated sessions. Assignment of the framework arm is randomized and saved. Copy only that arm's two files to a clean environment outside this checkout with no inherited agent rules, memory, network, reference access or previous conversation. Use the same runtime, tools and limits for both. Use identical system instructions except for appending the exact contents of `context.md` as guidance in the designated arm. Give that arm read-only access to the registry through the CLI or MCP. Log all additional registry bytes and latency separately. The legacy context_bytes and load_ms fields measure only the initial master.
 
 3. Use this shared prompt in each session.
 
@@ -46,7 +48,7 @@ Each original fixture must pass a preservation check and fail two requested beha
 5. **Run checks only on inspected, trusted code in an expendable isolated environment without credentials, network access or sensitive files.** The checker executes submissions. A temporary working directory and a 30-second subprocess timeout provide no security boundary. Set resource limits in the host. Only the named implementation file is copied for automatic checks. Run additional candidate tests separately under equivalent isolation.
 
    ```sh
-   python -m benchmarks check .ei-local/pair-01
+   ./target/release/ei bench check .ei-local/pair-01
    ```
 
    A failure returns nonzero. If `checks.json` exists, inspect it for assertion failures or compilation errors. A missing file indicates an incomplete run. Archive evidence before retrying. Treat infrastructure failures separately and rerun both arms after correcting the environment.
@@ -54,7 +56,7 @@ Each original fixture must pass a preservation check and fail two requested beha
 6. Give a blinded reviewer the work products and [rubric](RUBRIC.md). Fill the generated `review.json` with Boolean judgments and supporting evidence for each arm. Record nonempty strings for model/version, harness/version, settings, seed, tools, budget, environment (OS, CPU, runtimes), framework revision and reviewer. Use the same seed within a pair, vary it across trials, or write `unavailable` if unsupported. Record cumulative input tokens, including cached inputs counted once per request, from the same telemetry source in both arms. If unavailable, leave null and fill `tokens_unavailable_reason`. Do not include private reasoning, secrets or raw customer data.
 
    ```sh
-   python -m benchmarks report .ei-local/pair-01
+   ./target/release/ei bench report .ei-local/pair-01
    ```
 
    Pass additional pair directories to combine independent trials. The reporter rejects repeated IDs, mismatched profiles, incomplete ratings and drift in assignments, supplied guidance, exercise files, implementation files and check logic. Hashes help detect accidental changes. Protect original artifacts separately because operator edits and review judgments are trusted.

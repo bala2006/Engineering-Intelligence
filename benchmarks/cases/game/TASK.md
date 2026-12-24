@@ -1,3 +1,3 @@
-Fix the game engine fixed-step physics clock. The public advance(elapsed_ms) method consumes nonnegative integer milliseconds, returning one render interpolation fraction in [0, 1). Reject negative deltas with ValueError before mutation. Preserve 16 ms simulation steps and a strict cap of four steps per render frame.
+Fix the game engine fixed-step physics clock. The public advance(elapsed_ms) method consumes nonnegative integer milliseconds, returning one render interpolation fraction in [0, 1). Reject negative deltas with Err(NegativeDelta) before mutation. Preserve 16 ms simulation steps and a strict cap of four steps per render frame.
 
 Discard whole steps above the cap and account for their duration in dropped_ms. Never discard fractional remainder. Across many frames, ticks * 16 + dropped_ms + pending_ms must equal total valid elapsed time, even on resume after a long pause. Explain the latency versus fidelity trade-off.

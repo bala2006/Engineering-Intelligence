@@ -229,7 +229,8 @@ fn a_failed_removal_restores_what_was_already_deleted() {
     let setup = fixture.setup();
     setup.install("cursor", false).unwrap();
     let locked = fixture.runtime("skills/debugging-root-cause");
-    let Some(lock) = lock(&locked.join("SKILL.md"), &locked) else {
+    let file = locked.join("SKILL.md");
+    let Some(lock) = lock(&file, &locked) else {
         eprintln!("skipped: this account may delete files from read-only folders");
         return;
     };
@@ -322,7 +323,7 @@ fn the_real_checkout_works_from_the_command_line() {
         "codex",
     ]));
     assert!(
-        installed.contains("Installed and verified 207 files"),
+        installed.contains("Installed and verified 210 files"),
         "{installed}"
     );
     assert!(stdout(&ei(&["verify", "--target", "project"])).contains("Verified"));

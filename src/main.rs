@@ -13,7 +13,16 @@ const HELP: &str = concat!(
 
 Usage: ei COMMAND [OPTIONS]
 
-Load guidance:
+Agent registry (JSON):
+  master           print entrypoint, policy and master instructions
+  mcp              serve read-only tools over stdio
+  registry stats | discover | search [--domain NAME] [--query TEXT] [--tag TAG]
+      [--page N] [--limit N]
+  registry metadata | resolve | get | references | validate ID ...
+      [--active ID for get or references] [--version VERSION for validate]
+  All registry operations accept --budget BYTES (default 8500, max 32768).
+
+Legacy routing:
   load TASK        print the policy and the matching skills
   route TASK       preview the same selection
   list             list domains, or the skills of --domain NAME
@@ -73,6 +82,18 @@ fn run(raw: &[String]) -> Result<u8, Failure> {
     }
     let (command, rest) = raw.split_first().ok_or_else(|| usage("choose a command"))?;
     match command.as_str() {
+        "master" if rest.is_empty() => {
+            let root = catalog::root()?;
+            emit(&catalog::master(&root, &catalog::load(&root)?)?, 0)
+        }
+        "mcp" if rest.is_empty() => {
+            engineering_intelligence::mcp::serve(&catalog::root()?).map_err(|e| e.to_string())?;
+            Ok(0)
+        }
+        "registry" => emit(
+            &engineering_intelligence::registry::run(&catalog::root()?, rest)?,
+            0,
+        ),
         "--version" => emit(VERSION, 0),
         "load" | "route" => select(command, rest),
         "list" => list(rest),

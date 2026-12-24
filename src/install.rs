@@ -18,7 +18,13 @@ const BINARY: &str = if cfg!(windows) {
 } else {
     ".engineering-intelligence/bin/ei"
 };
-const ROOT_FILES: [&str; 4] = ["ENGINEERING.md", "POLICY.md", "catalog.json", "LICENSE"];
+const ROOT_FILES: [&str; 5] = [
+    "SKILL.md",
+    "ENGINEERING.md",
+    "POLICY.md",
+    "catalog.json",
+    "LICENSE",
+];
 
 #[derive(Debug)]
 pub struct Harness {
@@ -429,13 +435,45 @@ impl Setup {
             String::from_utf8(output.stdout).map_err(|error| error.to_string())
         };
         run(&["validate"])?;
-        let plan = json::parse(&run(&["route", "--json", "debug a regression"])?)?;
-        let skills = plan.get("skills").and_then(Value::as_array).unwrap_or(&[]);
+        run(&["master"])?;
+        let candidates = json::parse(&run(&[
+            "registry",
+            "discover",
+            "--domain",
+            "debugging",
+            "--query",
+            "root-cause",
+        ])?)?;
+        if !candidates
+            .get("data")
+            .and_then(|d| d.get("candidates"))
+            .and_then(Value::as_array)
+            .is_some_and(|v| {
+                v.iter().any(|item| {
+                    item.get("id").and_then(Value::as_str) == Some("debugging-root-cause")
+                })
+            })
+        {
+            return Err("registry discovery failed".into());
+        }
+        let plan = json::parse(&run(&["registry", "resolve", "debugging-root-cause"])?)?;
+        let skills = plan.get("data").and_then(Value::as_array).unwrap_or(&[]);
         if !skills.contains(&Value::from("debugging-root-cause")) {
-            return Err("route did not select debugging-root-cause".into());
+            return Err("registry did not resolve debugging-root-cause".into());
         }
         let policy = regular(&self.target.join(RUNTIME).join("POLICY.md"))?;
-        let loaded = run(&["load", "debug a regression"])?.into_bytes();
+        let docs = json::parse(&run(&["registry", "get", "debugging-root-cause"])?)?;
+        if docs
+            .get("data")
+            .and_then(Value::as_array)
+            .and_then(|items| items.last())
+            .and_then(|doc| doc.get("content"))
+            .and_then(Value::as_str)
+            .is_none_or(str::is_empty)
+        {
+            return Err("registry returned no instructions".into());
+        }
+        let loaded = run(&["load", "--skill", "debugging-root-cause"])?.into_bytes();
         let marker = b"skills/debugging-root-cause/SKILL.md";
         if !loaded.starts_with(policy.trim_ascii())
             || !loaded.windows(marker.len()).any(|part| part == marker)
@@ -446,7 +484,7 @@ impl Setup {
     }
 
     /// Never replaces an existing path, even if another setup wins a race.
-    fn write(&self, path: &Path, data: &[u8]) -> Result<(), String> {
+    fn create_file(&self, path: &Path) -> Result<fs::File, String> {
         let full = self.target.join(path);
         let mut options = OpenOptions::new();
         options.write(true).create_new(true);
@@ -454,10 +492,7 @@ impl Setup {
         if path == Path::new(BINARY) {
             std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o755);
         }
-        options
-            .open(&full)
-            .and_then(|mut file| file.write_all(data))
-            .map_err(|error| describe(&full, &error))
+        options.open(&full).map_err(|error| describe(&full, &error))
     }
 
     fn create(
@@ -478,8 +513,9 @@ impl Setup {
                 if self.state(path)? != Kind::Missing {
                     return Err(format!("{} appeared during setup", path.display()));
                 }
+                let mut file = self.create_file(path)?;
                 written.push((path, data));
-                self.write(path, data)?;
+                file.write_all(data).map_err(|e| describe(path, &e))?;
             }
             Ok(())
         };
@@ -564,7 +600,7 @@ impl Setup {
         let harness = self.inspect(false)?.harness;
         self.smoke()?;
         activation(harness);
-        println!("Verified local files, validation, route and load.");
+        println!("Verified local files, master, discovery, dependencies and retrieval.");
         Ok(harness.name)
     }
 
@@ -579,10 +615,11 @@ impl Setup {
         // The record and its folder go last, so that a repeated call can finish the work.
         let (record, files) = installed.files.split_first().ok_or("Nothing to remove")?;
         let mut removed: Files = Vec::new();
-        for (path, data) in files.iter().rev() {
+        for (path, data) in files.iter().rev().chain([record]) {
             if let Err(error) = self.remove(path, data) {
                 for (path, data) in removed.iter().rev() {
-                    self.write(path, data)
+                    self.create_file(path)
+                        .and_then(|mut f| f.write_all(data).map_err(|e| describe(path, &e)))
                         .map_err(|lost| format!("{error}. Could not restore {lost}"))?;
                 }
                 return Err(error);
@@ -591,7 +628,7 @@ impl Setup {
         }
         let folders = installed.directories.iter().rev().map(PathBuf::as_path);
         self.remove_empty(folders.filter(|path| *path != Path::new(RUNTIME)));
-        self.remove(&record.0, &record.1)?;
+
         self.remove_empty([Path::new(RUNTIME)]);
         println!("Removed {count} managed files from {target}.");
         Ok(())

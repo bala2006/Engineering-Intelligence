@@ -256,7 +256,7 @@ pub fn build(root: &Path) -> Result<Catalog, String> {
     })
 }
 
-fn compile(root: &Path, name: &str) -> Result<Skill, String> {
+pub(crate) fn compile(root: &Path, name: &str) -> Result<Skill, String> {
     let document = unpack(&read(root, &format!("skills/{name}/SKILL.md"))?)?;
     let guide = read(root, &format!("skills/{name}/references/guide.md"))?;
     let guide = guide.trim();
@@ -295,10 +295,28 @@ pub fn validate(root: &Path) -> Result<Catalog, String> {
     if read(root, "catalog.json")? != to_text(&actual) {
         return Err("catalog drift: review sources, then regenerate with 'index'".into());
     }
-    if !read(root, "ENGINEERING.md")?.contains("POLICY.md") {
-        return Err("entrypoint must reference POLICY.md".into());
-    }
+    master(root, &actual)?;
     Ok(actual)
+}
+
+pub fn master(root: &Path, index: &Catalog) -> Result<String, String> {
+    let entry = read(root, "ENGINEERING.md")?;
+    let policy = read(root, "POLICY.md")?;
+    let skill = read(root, "SKILL.md")?;
+    if !entry.contains("POLICY.md") || !entry.contains("SKILL.md") {
+        return Err("entrypoint must reference master and policy".into());
+    }
+    if digest(&policy) != index.policy {
+        return Err("policy drift".into());
+    }
+    if !skill.starts_with("---\nname: engineering-intelligence\n")
+        || !["POLICY.md", "registry discover", "registry get"]
+            .iter()
+            .all(|key| skill.contains(key))
+    {
+        return Err("invalid master skill".into());
+    }
+    Ok([entry, policy, skill].join("\n"))
 }
 
 fn to_text(catalog: &Catalog) -> String {
@@ -399,7 +417,7 @@ mod tests {
     fn checked_in_catalog_is_exactly_what_the_sources_compile_to() {
         let root = Path::new(ROOT);
         let catalog = validate(root).unwrap();
-        assert_eq!((catalog.skills.len(), catalog.domains.len()), (100, 20));
+        assert_eq!((catalog.skills.len(), catalog.domains.len()), (101, 20));
         assert_eq!(load(root).unwrap(), catalog);
         assert_eq!(read(root, "catalog.json").unwrap(), to_text(&catalog));
     }

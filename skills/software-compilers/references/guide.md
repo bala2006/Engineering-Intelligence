@@ -18,3 +18,7 @@ For logical OR, branch directly to the result when the left operand is true. Eva
 Require one call for `false || true && mark()`. Reject `true || && false` at the unexpected operator, verify recovery on the next statement and withhold executable output for the invalid expression.
 
 [LLVM parsing and syntax trees](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html) · [LLVM IR generation](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl03.html) · [LLVM control flow](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl05.html)
+
+## Boundary case
+
+Lower true OR mark() into a branch with the call confined to the false edge. A simplifier may replace the entire expression with true. It must also preserve an empty effect trace. If a pass first moves mark() into the predecessor, the following constant fold may merely expose an earlier mistake. Replay pass prefixes under identical options, recording the first prefix with a changed effect trace. Check every intervening prefix when a later pass can undo the symptom. Flip the left operand to false and require exactly one call, even when mark returns false.
