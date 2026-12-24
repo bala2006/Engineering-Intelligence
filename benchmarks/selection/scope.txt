@@ -1,0 +1,20 @@
+backend|cache invalidation stale fills generation fencing
+data|expand contract dual writes backfill rollback
+mobile|Compose LazyColumn stable keys scroll anchoring
+frontend|React hydration first mismatch timestamp timezone
+game|Vulkan present semaphore swapchain image reuse
+networking|TCP length prefix framing backpressure fairness
+ops|coordinated database object version restore drill
+design|accessible modal focus restoration fallback target
+systems|DMA ring overrun copy jitter bounds
+debugging|compiler pass bisection short circuit semantics
+distributed|carrier idempotency keys dispatch acknowledgement recovery
+testing|property based interval invariants shrinking
+ops|GitHub Actions Windows runner differential diagnosis
+security|audit event allowlist exception redaction
+performance|checkout critical path tracing blocking spans
+software|C++ string_view ownership copy move invariants
+mobile|offline sync conflict reconciliation ticket resolution
+frontend|CSS container queries split pane breakpoints
+ai|customer grouped validation split leakage
+software|deterministic DFS cycle witness self loops

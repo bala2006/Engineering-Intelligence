@@ -1,11 +1,11 @@
 ---
 name: performance-profiling
-description: "Use when profiling, optimizing CPU time, reducing end-to-end latency or evaluating a suspected performance regression."
+description: "Use when profiling a critical path, optimizing CPU time, reducing end-to-end latency or evaluating a suspected performance regression."
 metadata:
   domain: "performance"
-  triggers: "performance|profiling|profile|optimization|optimize|cpu time|bottleneck|slow|throughput|p99|performance regression|high latency|reduce latency|latency spike"
+  triggers: "performance|profiling|profile|optimization|optimize|cpu time|bottleneck|slow|throughput|p99|performance regression|high latency|reduce latency|latency spike|critical path|blocking spans"
   requires: ""
-  version: "1.0.0"
+  version: "1.0.1"
   reviewed: "2026-12-24"
 ---
 

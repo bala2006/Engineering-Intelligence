@@ -2033,7 +2033,7 @@
       }
     },
     "performance-profiling": {
-      "description": "Use when profiling, optimizing CPU time, reducing end-to-end latency or evaluating a suspected performance regression.",
+      "description": "Use when profiling a critical path, optimizing CPU time, reducing end-to-end latency or evaluating a suspected performance regression.",
       "domain": "performance",
       "triggers": [
         "performance",
@@ -2049,10 +2049,12 @@
         "performance regression",
         "high latency",
         "reduce latency",
-        "latency spike"
+        "latency spike",
+        "critical path",
+        "blocking spans"
       ],
       "requires": [],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "reviewed": "2026-12-24",
       "body": {
         "sha256": "ec762215e6d3a84cd59a8f4f520b134d4c5713eabb51fdb13281c473057840c8",

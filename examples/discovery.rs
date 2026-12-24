@@ -72,6 +72,9 @@ fn main() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let data = catalog::validate(root).unwrap();
     let mut route = 0;
+    let mut ranked = 0;
+    let mut first = 0;
+    let mut candidate_bytes = Vec::new();
     let mut found = 0;
     let mut times = vec![];
     let mut sizes = vec![];
@@ -87,6 +90,27 @@ fn main() {
         .unwrap();
         let hit = plan.skills.iter().any(|s| s == id);
         route += usize::from(hit);
+        let compact = registry::run(
+            root,
+            &[
+                "shortlist".into(),
+                "--query".into(),
+                format!("{task} {query}"),
+            ],
+        )
+        .unwrap();
+        candidate_bytes.push(compact.len());
+        let result = json::parse(&compact).unwrap();
+        let items = result
+            .get("data")
+            .unwrap()
+            .get("candidates")
+            .unwrap()
+            .as_object()
+            .unwrap();
+        let rank = items.iter().position(|(name, _)| name == id).map(|n| n + 1);
+        ranked += usize::from(rank.is_some());
+        first += usize::from(rank == Some(1));
         let domain = &data.skills[id].meta.domain;
         let discovery = registry::run(
             root,
@@ -112,7 +136,7 @@ fn main() {
             .any(|item| item.get("id").unwrap().as_str() == Some(id));
         found += usize::from(present);
         println!(
-            "{id} legacy={hit} discover={present} candidates={}",
+            "{id} legacy={hit} shortlist={rank:?} discover={present} candidates={}",
             candidates.len()
         );
         for _ in 0..10 {
@@ -122,6 +146,11 @@ fn main() {
             sizes.push(response.len());
         }
     }
+    candidate_bytes.sort();
+    println!(
+        "Without gold domain, task plus supplied facet: shortlist {ranked}/12 first {first}/12, median {} bytes",
+        (candidate_bytes[5] + candidate_bytes[6]) / 2
+    );
     times.sort();
     sizes.sort();
     println!(

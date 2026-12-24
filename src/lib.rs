@@ -12,4 +12,5 @@ pub mod registry;
 pub mod router;
 pub mod scratch;
 pub mod sha256;
+mod shortlist;
 pub mod text;

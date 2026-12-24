@@ -316,3 +316,47 @@ fn prepared_guidance_tasks_and_records_must_stay_untouched() {
     let missing = pair.suite.check(&pair.dest()).unwrap_err();
     assert!(missing.contains("regular submission file"), "{missing}");
 }
+
+#[test]
+fn field_trials_check_depth_and_atomic_replay() {
+    let suite = suite();
+    for (name, count, from, to, failed) in [
+        (
+            "build-plan",
+            6,
+            "error.push_str(name);",
+            "",
+            "feature_failure_order",
+        ),
+        (
+            "replay",
+            7,
+            "if previous.edit != edit {",
+            "if previous.edit.doc != edit.doc {",
+            "feature_rollback",
+        ),
+    ] {
+        let exercise = Exercise {
+            name,
+            file: "service.rs",
+        };
+        let reference = checkout()
+            .join("benchmarks/references")
+            .join(format!("{name}.rs"));
+        let good = suite.execute(&exercise, &reference).unwrap();
+        assert_eq!(good.tests.len(), count);
+        assert!(good.passed(), "{name}: {good:?}");
+        let bad = fs::read_to_string(&reference).unwrap().replace(from, to);
+        let temp = Scratch::new().unwrap();
+        let candidate = temp.join("service.rs");
+        fs::write(&candidate, bad).unwrap();
+        let broken = suite.execute(&exercise, &candidate).unwrap();
+        assert!(broken.tests[failed].is_some(), "{name}: {broken:?}");
+        assert!(
+            broken
+                .tests
+                .iter()
+                .any(|(key, v)| key.starts_with("preserve_") && v.is_none())
+        );
+    }
+}

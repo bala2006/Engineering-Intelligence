@@ -1,0 +1,20 @@
+backend-caching	A concurrent price update invalidates a cached entry, but the older in-flight read repopulates it. Decide how to prevent stale fills.
+data-migrations	Split a required customer column while both old and new app versions keep writing. Plan the backfill and rollback.
+mobile-compose	A Jetpack Compose LazyColumn moves remembered toggle state onto another invoice after resorting. Fix identity without losing scroll.
+frontend-hydration	Server-rendered timestamps change on first browser paint and React discards the existing markup. Diagnose the first mismatch.
+game-vulkan	In Vulkan the validation layer reports a binary semaphore still in use by presentation after the submit fence signals.
+networking-transport	A TCP service gets half a length prefix followed by three packed messages while slow readers hold the entire pool.
+ops-disaster-recovery	The restore drill recovered database rows but lost associated object versions. Define a consistent restore point and prove recovery.
+design-accessibility	After confirming removal in a modal, the trigger disappears and keyboard focus jumps to the document root. Design and verify recovery.
+systems-embedded	A sensor DMA ring wraps while the firmware worker sleeps. Decide if the current buffer can still be copied under interrupt jitter.
+software-compilers	Our optimizer hoists a side effect out of a short-circuit expression. Find the first pass that changes evaluation semantics.
+distributed-delivery	A shipping worker crashed after the carrier accepted a dispatch but before the local acknowledgement. Avoid issuing a second parcel.
+testing-properties	Generate and shrink failing interval merge inputs without using another implementation of the same algorithm as the oracle.
+repository-ci	The same revision passes locally but intermittently fails one Windows job in our GitHub Actions matrix. Isolate the failing runner difference.
+security-logging	Our audit formatter drops the customer email but a fallback sink still serializes entire exceptions. Design a minimal safe event schema.
+performance-profiling	The hottest CPU stack belongs to background work. Find what actually blocks checkout completion on the critical path.
+software-cpp	A C++ object copies its owned string but its string_view still refers to the old object's storage. Repair its move and copy invariants.
+mobile-offline-sync	A field technician edits while disconnected and another device resolves the same ticket. Reconcile local changes after reconnect.
+design-responsive	A dashboard card overflows in a narrow split pane despite the desktop viewport matching the design. Choose and test breakpoints.
+ai-evaluation	A support classifier appears to improve when repeat customers occur in both training and validation. Redesign the evaluation split.
+software-graphs	A dependency planner accepts a diamond but loops forever on a self-reference in a disconnected component. Produce a deterministic cycle diagnostic.

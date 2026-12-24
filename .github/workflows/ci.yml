@@ -22,6 +22,8 @@ jobs:
       - run: cargo test --locked --offline --example review
       - run: cargo build --release --locked --offline
       - run: cargo run --release --locked --offline -- validate
+      - name: Replay registry latency probes
+        run: cargo run --release --locked --offline --example latency
       - name: Install in a minimal OS without Python
         if: runner.os == 'Linux'
         run: |

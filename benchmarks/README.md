@@ -1,5 +1,7 @@
 # Paired engineering benchmarks
 
+For the cross-domain selector comparison, see the [field experiment](../docs/field.md). Its two longer repair cases use a separate runner so the original eight-case scoring scale stays stable.
+
 These exercises test the effect of adding **master guidance and agent-selected context** to the same agent and task. They do not require a model API. The operator supplies comparable sessions and an independent reviewer. The offline bench command never calls an agent, reads credentials or substitutes mock outputs for measured outcomes.
 
 Use the Rust release binary from the repository root, with rustc on PATH. The Android exercise additionally needs JDK 11+ via `JAVA_HOME` or PATH. Browser inspection of the UI is part of human acceptance.
