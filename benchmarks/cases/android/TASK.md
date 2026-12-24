@@ -1,0 +1,3 @@
+Fix a native Android Java lifecycle controller for a photo picker. This is a plain Java 11 class owned by a retained ViewModel. UI callbacks run sequentially on the main thread. A new Activity calls attach(view) on start and detach(view) on stop. A late detach for the old Activity must leave a newer view attached.
+
+begin() returns a unique positive request ID. Only the latest request can complete, and a terminal result with a non-null URI is consumed once. A new begin supersedes pending results. If there is no attached view, deliver the result once on the next attach. Handle reentrant callbacks. Do not retain detached views. Keep the public Java API. Describe how to test rotation, backgrounding and process death on Android. Process restoration is outside this class.

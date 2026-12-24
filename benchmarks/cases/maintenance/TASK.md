@@ -1,0 +1,3 @@
+Prepare a backward-compatible maintenance release of a repository configuration API. Existing callers use timeout in integer seconds. Migrate to timeout_ms while preserving the read_timeout(config) entry point and millisecond return type. Missing keys use 30000 ms. Accept only positive integers, excluding booleans. An invalid declared value raises ValueError.
+
+When both keys are present they must agree after conversion, otherwise raise ValueError. Each call using a valid legacy key must emit exactly one DeprecationWarning at the caller and leave input unchanged. Add migration guidance, a removal criterion and a regression test.

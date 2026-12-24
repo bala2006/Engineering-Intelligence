@@ -1,0 +1,2976 @@
+{
+  "format": 1,
+  "policy": "87b13a1864bdfedb9eab089e0cc611249ff417f649b4c1dd1c526e5bdcf6d441",
+  "domains": {
+    "agents": [
+      "agents-context-management",
+      "agents-delegation",
+      "agents-evaluation",
+      "agents-orchestration",
+      "agents-recovery",
+      "agents-tool-selection"
+    ],
+    "ai": [
+      "ai-evaluation",
+      "ai-inference"
+    ],
+    "architecture": [
+      "architecture-decisions",
+      "architecture-evolution",
+      "architecture-modeling"
+    ],
+    "backend": [
+      "backend-caching",
+      "backend-capacity",
+      "backend-http"
+    ],
+    "data": [
+      "data-migrations",
+      "data-pipelines",
+      "data-queries",
+      "data-transactions"
+    ],
+    "debugging": [
+      "debugging-memory",
+      "debugging-races",
+      "debugging-root-cause"
+    ],
+    "design": [
+      "design-accessibility",
+      "design-figma",
+      "design-forms",
+      "design-motion",
+      "design-responsive",
+      "design-system",
+      "design-typography",
+      "design-usability"
+    ],
+    "distributed": [
+      "distributed-consistency",
+      "distributed-delivery"
+    ],
+    "frontend": [
+      "frontend-async-state",
+      "frontend-hydration",
+      "frontend-internationalization",
+      "frontend-web-performance"
+    ],
+    "game": [
+      "game-ai",
+      "game-animation",
+      "game-assets",
+      "game-cpp-lifetime",
+      "game-directx",
+      "game-engine-loop",
+      "game-frame-pacing",
+      "game-gameplay",
+      "game-networking",
+      "game-opengl",
+      "game-physics",
+      "game-rendering",
+      "game-rust-ecs",
+      "game-shaders",
+      "game-streaming",
+      "game-vulkan"
+    ],
+    "mobile": [
+      "mobile-android-state",
+      "mobile-compose",
+      "mobile-flutter",
+      "mobile-ios-swift",
+      "mobile-kotlin-java",
+      "mobile-offline-sync",
+      "mobile-permissions",
+      "mobile-release"
+    ],
+    "networking": [
+      "networking-transport"
+    ],
+    "ops": [
+      "ops-containers",
+      "ops-disaster-recovery",
+      "ops-incidents",
+      "ops-infrastructure",
+      "ops-observability"
+    ],
+    "performance": [
+      "performance-measurement",
+      "performance-profiling"
+    ],
+    "reasoning": [
+      "reasoning-correction",
+      "reasoning-decomposition",
+      "reasoning-framing",
+      "reasoning-investigation",
+      "reasoning-logic"
+    ],
+    "repository": [
+      "repository-ci",
+      "repository-documentation",
+      "repository-git",
+      "repository-maintenance",
+      "repository-orientation",
+      "repository-release",
+      "repository-review"
+    ],
+    "security": [
+      "security-advisories",
+      "security-controls",
+      "security-logging",
+      "security-modeling"
+    ],
+    "software": [
+      "software-algorithms",
+      "software-compilers",
+      "software-contracts",
+      "software-cpp",
+      "software-graphs",
+      "software-python",
+      "software-rust",
+      "software-typescript"
+    ],
+    "systems": [
+      "systems-concurrency",
+      "systems-embedded",
+      "systems-gpu",
+      "systems-memory",
+      "systems-parallel"
+    ],
+    "testing": [
+      "testing-contracts",
+      "testing-flakes",
+      "testing-properties",
+      "testing-strategy"
+    ]
+  },
+  "skills": {
+    "agents-context-management": {
+      "description": "Use when selecting context for a small window, compacting a long session, or restoring a task after a handoff.",
+      "domain": "agents",
+      "triggers": [
+        "context management",
+        "context window",
+        "compaction",
+        "context budget",
+        "context consumption",
+        "handoff",
+        "skill loading",
+        "progressive disclosure",
+        "context overflow",
+        "token budget"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "ee575406a84eafdec204cffe25b49aae336ac644173b4a290be06df051a7df14",
+        "bytes": 1086
+      },
+      "guide": {
+        "sha256": "2f3dda6720c293df188c60777c340fa4d2d976c0d2f170c42b67c9c85ef752ad",
+        "bytes": 1706
+      }
+    },
+    "agents-delegation": {
+      "description": "Use when splitting work across agents or reviewing parallel contributions that share files, interfaces, budgets or tools.",
+      "domain": "agents",
+      "triggers": [
+        "multi agent",
+        "multi-agent workflow",
+        "parallel agents",
+        "delegate",
+        "delegation",
+        "subagents",
+        "subagent",
+        "agent coordination",
+        "agent team",
+        "parallel work"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "691a982678fb1b4470a8e813a8efa491cf0c6906b8f036968a8cedea92283c15",
+        "bytes": 1082
+      },
+      "guide": {
+        "sha256": "5cd455067d5727e0b627c96786a0a27e5d848b4bb3c6d85805f8a44b0f1fe545",
+        "bytes": 1660
+      }
+    },
+    "agents-evaluation": {
+      "description": "Use when comparing agents, skills, routing rules or tool configurations using repeatable task outcomes and cost measurements.",
+      "domain": "agents",
+      "triggers": [
+        "agent evaluation",
+        "evaluate agents",
+        "benchmark agents",
+        "coding agent benchmark",
+        "skill effectiveness",
+        "agent benchmark",
+        "agent performance",
+        "agent experiment",
+        "skill regression"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "80fbf112ac85b2910a83470b57cf88bc702d77150a960ebb69d24c23d06783b0",
+        "bytes": 1057
+      },
+      "guide": {
+        "sha256": "5f58ac52132cb16c5f898b686b24fc1e37f46fa5024ccdbb976e32bb1c57b624",
+        "bytes": 1631
+      }
+    },
+    "agents-orchestration": {
+      "description": "Use when an agent must coordinate an execution graph, budget tool calls, or resume a workflow under dependency and resource constraints.",
+      "domain": "agents",
+      "triggers": [
+        "agent orchestration",
+        "orchestration",
+        "agent workflow",
+        "workflow graph",
+        "tool budget",
+        "agent planning",
+        "autonomous agent",
+        "autonomous agents",
+        "task orchestration"
+      ],
+      "requires": [
+        "reasoning-decomposition"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "2d2089ba0b613fb33261694196a3bdd182b748bde8cef7a1d99dafa580f0f639",
+        "bytes": 1032
+      },
+      "guide": {
+        "sha256": "d97a3e146a9b0b34e4b09218d4be5ee1723ac52b4707ea4625a26139f4fd672f",
+        "bytes": 1568
+      }
+    },
+    "agents-recovery": {
+      "description": "Use when a tool call fails, an agent loop repeats without progress, or an interrupted action has an unknown result.",
+      "domain": "agents",
+      "triggers": [
+        "agent recovery",
+        "tool failure",
+        "tool timeout",
+        "agent loop",
+        "stuck agent",
+        "retry budget",
+        "partial execution",
+        "failed tool",
+        "execution recovery",
+        "resume task"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "8213e80e3bef042b8d7ae07fe1c4d9ed58ea11a54534b4fa9e42b6983036a3e0",
+        "bytes": 1097
+      },
+      "guide": {
+        "sha256": "8b3ec6b7059f8b8cf3cecb86587a65ff5498c1f787e811e0988dfb22a251ad0d",
+        "bytes": 1617
+      }
+    },
+    "agents-tool-selection": {
+      "description": "Use when choosing a tool, calling a connector, or reconciling tool results with a requested action and its permissions.",
+      "domain": "agents",
+      "triggers": [
+        "tool usage",
+        "tool selection",
+        "tool calling",
+        "tool call",
+        "tool calls",
+        "agent tools",
+        "tool output",
+        "MCP",
+        "connector",
+        "tool permissions"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "9ea17be22c6f314718dc37fa1b13082a0386713da0e25c252e4e149bd19e835b",
+        "bytes": 1057
+      },
+      "guide": {
+        "sha256": "721e12e80b7e7dee4a1a8672648e66caf8cab2b9494694bc7746607f0a951e15",
+        "bytes": 1626
+      }
+    },
+    "ai-evaluation": {
+      "description": "Use when validating machine learning pipelines, comparing models, checking dataset splits or monitoring drift.",
+      "domain": "ai",
+      "triggers": [
+        "machine learning",
+        "model evaluation",
+        "dataset",
+        "training data",
+        "data leakage",
+        "model quality",
+        "distribution shift",
+        "calibration",
+        "dataset drift"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "35734174d9584f4a44b39a189f76d18a09b98f7944774221d85fd825fd7fcb4e",
+        "bytes": 1005
+      },
+      "guide": {
+        "sha256": "f9f5ad1c247ff530ba81994dabee5860cd6e99a43582100e96efae998b7aeddf",
+        "bytes": 1237
+      }
+    },
+    "ai-inference": {
+      "description": "Use when deploying a model, tuning inference latency, batching, quantization or memory-constrained serving.",
+      "domain": "ai",
+      "triggers": [
+        "ai inference",
+        "inference",
+        "model serving",
+        "quantization",
+        "onnx",
+        "llm",
+        "kv cache",
+        "batching",
+        "model deployment",
+        "time to first token"
+      ],
+      "requires": [
+        "performance-profiling"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "0ccfcbabde1bc8d937fd0bfd927aadd1395c8c055eaf8335ad12a587fc699a70",
+        "bytes": 1110
+      },
+      "guide": {
+        "sha256": "425439149dcc36ecd0759a00925e0671d25afc16771f66b5226840c0bcc3b18c",
+        "bytes": 1173
+      }
+    },
+    "architecture-decisions": {
+      "description": "Use when designing a system, comparing architectures or deciding whether to split an existing service.",
+      "domain": "architecture",
+      "triggers": [
+        "architecture",
+        "architectural",
+        "system design",
+        "architecture decision",
+        "trade offs",
+        "monolith",
+        "microservices",
+        "adr",
+        "service boundaries",
+        "redesign"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "bed0b451f8db44dbb8611dfafd2fcf23d297d9767d8cf043bfe2b6835cd4b5b6",
+        "bytes": 1012
+      },
+      "guide": {
+        "sha256": "984c1e8094f1d5fc5fdbbfbcf61bd6d3c1b4492ab7df6cf568f3fce64b7c3ddc",
+        "bytes": 1325
+      }
+    },
+    "architecture-evolution": {
+      "description": "Use when strangling a legacy subsystem, replacing a provider or moving traffic while preserving state.",
+      "domain": "architecture",
+      "triggers": [
+        "legacy system",
+        "incremental migration",
+        "strangler",
+        "replace a service",
+        "rewrite",
+        "cutover",
+        "dual write",
+        "shadow traffic"
+      ],
+      "requires": [
+        "architecture-decisions"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "6a677cb7db0b03389f081ee503e3ef50ddc8c8567d5072031c2e6e2af1af5923",
+        "bytes": 971
+      },
+      "guide": {
+        "sha256": "7a4f336781f8a64dce9cfbf32549d8428b346cc10ccf598bac03d8ecf6111de4",
+        "bytes": 1253
+      }
+    },
+    "architecture-modeling": {
+      "description": "Use when modeling domain entities, designing state machines or replacing contradictory flags with explicit transitions.",
+      "domain": "architecture",
+      "triggers": [
+        "domain model",
+        "domain driven",
+        "state machine",
+        "state transition",
+        "aggregate",
+        "business rule",
+        "entity modeling",
+        "invalid state"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "eb67eb19c2a500aed373559141dd41138af725dac106c6fca59a273dc9dc6cbb",
+        "bytes": 1009
+      },
+      "guide": {
+        "sha256": "b211f9b5e9e8a37be9c2f778371bf7e2927ddc5d4b2f575c5bd2c1e9d2569332",
+        "bytes": 1243
+      }
+    },
+    "backend-caching": {
+      "description": "Use when adding caches, investigating stale reads or preventing stampedes.",
+      "domain": "backend",
+      "triggers": [
+        "cache",
+        "caching",
+        "cache invalidation",
+        "stale data",
+        "ttl",
+        "cache key",
+        "cache stampede",
+        "cdn"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "b0020bda173310b669c4de35beb124cd816d2313a1bb610b083a487d5e553169",
+        "bytes": 950
+      },
+      "guide": {
+        "sha256": "cbd5b59e45fe744bc7288969ef7dc3f366a0066d26b28094907876fd5251f2bc",
+        "bytes": 1187
+      }
+    },
+    "backend-capacity": {
+      "description": "Use when building backend services, sizing worker pools, controlling backpressure or enforcing deadlines.",
+      "domain": "backend",
+      "triggers": [
+        "backend",
+        "backpressure",
+        "worker pool",
+        "rate limit",
+        "timeouts",
+        "connection pool",
+        "overload",
+        "queue depth",
+        "deadlines",
+        "service latency"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5c2672848b4bbe2af17a7fdfe47ed9f1af0c918495192e8438cc6e7193a6fcd7",
+        "bytes": 1043
+      },
+      "guide": {
+        "sha256": "cb8394f640d76d0c9c8f61db37cfda2e0c1ed4fe25e575f55bd47ba067784f8a",
+        "bytes": 1182
+      }
+    },
+    "backend-http": {
+      "description": "Use when designing HTTP endpoints, REST contracts, conditional requests, pagination or compatibility policies.",
+      "domain": "backend",
+      "triggers": [
+        "http",
+        "rest",
+        "restful",
+        "api design",
+        "apis",
+        "endpoints",
+        "pagination",
+        "etag",
+        "status codes",
+        "web api",
+        "api endpoint",
+        "http endpoint",
+        "rest endpoint",
+        "graphql api"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "7cdd67ae3f2500343afab244cacead60fbbe43499e3a7022f781e20cdf8c3767",
+        "bytes": 1077
+      },
+      "guide": {
+        "sha256": "d0b0141763b031c55cbd312784478a1162b679b1bd70c9f9783a0d27d98986df",
+        "bytes": 1231
+      }
+    },
+    "data-migrations": {
+      "description": "Use when changing schema, running backfills or planning a reversible production data migration.",
+      "domain": "data",
+      "triggers": [
+        "schema migration",
+        "database migration",
+        "backfill",
+        "schema change",
+        "migrate data",
+        "expand contract",
+        "data migration",
+        "schema evolution"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "c6b993cc7213c3086a37f29248ce7f97109c41e53c1fe6e6736f9a834b6da6bd",
+        "bytes": 970
+      },
+      "guide": {
+        "sha256": "d181f5c19f01e57f112c6737c4ff6a824d3e24649cb338cc0c1637852bde63a9",
+        "bytes": 1195
+      }
+    },
+    "data-pipelines": {
+      "description": "Use when designing ingestion, batch or streaming transformations, backfills, lineage and checks that reconcile source events to published results.",
+      "domain": "data",
+      "triggers": [
+        "data pipeline",
+        "data pipelines",
+        "ETL",
+        "ELT",
+        "backfill",
+        "data engineering",
+        "event time",
+        "watermark",
+        "stream processing",
+        "data lineage",
+        "batch processing",
+        "data warehouse"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "66098475be422243ce5e0d91ce2156e25e2284017247e774f4497f9b30971cb1",
+        "bytes": 1131
+      },
+      "guide": {
+        "sha256": "09676ddd564f5248bee188ad6450fc9623892706c7ab45c3b9372a8a7d018742",
+        "bytes": 1844
+      }
+    },
+    "data-queries": {
+      "description": "Use when diagnosing slow queries, choosing indexes or eliminating excessive database round trips.",
+      "domain": "data",
+      "triggers": [
+        "sql",
+        "slow query",
+        "slow queries",
+        "query plan",
+        "indexing",
+        "database index",
+        "n+1",
+        "query optimization",
+        "join performance"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "fd44950cba56f8b4fb478ec76e9699e2e1be5b96dd72bfb1db01256db271804f",
+        "bytes": 1013
+      },
+      "guide": {
+        "sha256": "da0c4f2308a460683e6a3580ae93e2392ee27b6cebee1a8a8d3e2c7bfae4a0e7",
+        "bytes": 1097
+      }
+    },
+    "data-transactions": {
+      "description": "Use when enforcing relational constraints, choosing database isolation or diagnosing inconsistent transactions.",
+      "domain": "data",
+      "triggers": [
+        "database",
+        "databases",
+        "transaction",
+        "transactions",
+        "isolation",
+        "deadlock",
+        "serializable",
+        "atomicity",
+        "write skew",
+        "postgresql",
+        "concurrent writes"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "6ca34f77724c0aa2c30a71136d06866179c8dcdbeef91316b3729ba1cde6ed2c",
+        "bytes": 1062
+      },
+      "guide": {
+        "sha256": "17142962ba643921b9568ea92023ea94b5d2cef2344d6608589e1b67baea879c",
+        "bytes": 1247
+      }
+    },
+    "debugging-memory": {
+      "description": "Investigate memory growth, allocation spikes, ownership mistakes and resource exhaustion in a local application using reproducible workloads.",
+      "domain": "debugging",
+      "triggers": [
+        "memory leak",
+        "memory leaks",
+        "memory error",
+        "memory errors",
+        "out of memory",
+        "heap growth",
+        "retained memory",
+        "allocation spike",
+        "memory corruption",
+        "dangling reference",
+        "double free",
+        "heap snapshot",
+        "rss growth",
+        "memory pressure"
+      ],
+      "requires": [
+        "debugging-root-cause"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "854f378baa4a5377c46d30ec8dfebbcd11a1d1c5b5822913c0ca2c9fa2da1cc7",
+        "bytes": 1177
+      },
+      "guide": {
+        "sha256": "46814115659ca8c642ef551ba4775873d0156a3091e3f3d811fdaf3dc2639f09",
+        "bytes": 1491
+      }
+    },
+    "debugging-races": {
+      "description": "Diagnose ordering failures in asynchronous callbacks, concurrent updates, stale completions and deadlocks using explicit event schedules.",
+      "domain": "debugging",
+      "triggers": [
+        "race condition",
+        "race conditions",
+        "data race",
+        "deadlock",
+        "lost update",
+        "stale completion",
+        "out of order",
+        "callback race",
+        "stale callback",
+        "concurrency bug",
+        "thread safety issue",
+        "intermittent hang"
+      ],
+      "requires": [
+        "debugging-root-cause"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5fcc256b139f16c35cebdb87f73d242f9b9b617d8a9abc07b3f9ca33237fb7da",
+        "bytes": 1098
+      },
+      "guide": {
+        "sha256": "6d150102cb02b3547bf13e1783e04618e73de4821e20263cb43e9a1be479eb31",
+        "bytes": 1467
+      }
+    },
+    "debugging-root-cause": {
+      "description": "Use when debugging defects, reproducing crashes or explaining regressions across component boundaries.",
+      "domain": "debugging",
+      "triggers": [
+        "debug",
+        "debugging",
+        "root cause",
+        "regression",
+        "regression test",
+        "crash",
+        "bug",
+        "broken",
+        "fix a bug",
+        "trace failure",
+        "wrong output",
+        "error message",
+        "failing command"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "52245f3ab27de8ffb291c6bbb26413779eb5e6178d5562e7fe47afc2849bbfe4",
+        "bytes": 1040
+      },
+      "guide": {
+        "sha256": "166dbacc34fead72820503ab45a841ed4275020f89aa5c1ac9812391aff837bf",
+        "bytes": 1315
+      }
+    },
+    "design-accessibility": {
+      "description": "Verify interactive accessibility with real input sequences. Use when keyboard navigation, focus management, screen readers or semantic roles are part of a change.",
+      "domain": "design",
+      "triggers": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "screen reader",
+        "aria",
+        "keyboard navigation",
+        "focus management",
+        "focus trap",
+        "accessible dialog",
+        "voiceover",
+        "talkback",
+        "tab order"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "3e001a643d101d2dfb7cdef8814a732dceea3d80efc012d59d6b29361cbe0670",
+        "bytes": 1231
+      },
+      "guide": {
+        "sha256": "de2e09ccb6f7f11825872843c78cec972ae74a50e097ffd5c833dfa88afab38d",
+        "bytes": 1727
+      }
+    },
+    "design-figma": {
+      "description": "Translate a Figma design into responsive product code. Use when implementing frames, component variants, auto layout, design variables or design-to-code handoff.",
+      "domain": "design",
+      "triggers": [
+        "figma",
+        "design to code",
+        "design specs",
+        "figma variables",
+        "figma component",
+        "auto layout",
+        "figma mockup",
+        "design handoff",
+        "figma frame",
+        "mockup implementation"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "be566a19ae34b9ccd45690faa1698d46b2c3e0446f2ffa6f708b822774a17c06",
+        "bytes": 1262
+      },
+      "guide": {
+        "sha256": "56c2fd497beba0d02da1f6fd1a81fbd188bde9cd850b4af32fdb818bc5063695",
+        "bytes": 1458
+      }
+    },
+    "design-forms": {
+      "description": "Design resilient input, validation and recovery flows. Use when a form loses progress, duplicate submissions occur or users cannot resolve errors.",
+      "domain": "design",
+      "triggers": [
+        "form validation",
+        "form design",
+        "input validation ui",
+        "form accessibility",
+        "checkout form",
+        "multi step form",
+        "error summary",
+        "error recovery ui",
+        "form ux",
+        "web form",
+        "input field",
+        "email input",
+        "submit button",
+        "form label"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "dfc9f4345d027e380e74e17b43ed7ba0d67d522c5725ed3cfb25af695096ac3c",
+        "bytes": 1227
+      },
+      "guide": {
+        "sha256": "49ce7901c0080b9702f084dbd2aa95f3be245c735b231807ed6a31d98c0e008f",
+        "bytes": 1383
+      }
+    },
+    "design-motion": {
+      "description": "Design transitions with purposeful timing and predictable interruption. Use when UI animation, reduced motion, gesture-driven transitions or frame pacing affect interaction.",
+      "domain": "design",
+      "triggers": [
+        "ui animation",
+        "ui animations",
+        "motion design",
+        "microinteraction",
+        "microinteractions",
+        "reduced motion",
+        "page transition",
+        "page transitions",
+        "transition animation",
+        "interaction animation",
+        "spring animation",
+        "animated ui"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "0e461d1c299dce8752685b693309fc10c2f25ceb8964d91490d1abd4030b5c86",
+        "bytes": 1248
+      },
+      "guide": {
+        "sha256": "45e489b2f3a2988fd1d76127896dc91942b00e54afea09321b9ccd7ed5f30e95",
+        "bytes": 1721
+      }
+    },
+    "design-responsive": {
+      "description": "Adapt layouts to available space, input and content. Use when a page overflows, a split pane collapses or mobile and desktop views need a coherent structure.",
+      "domain": "design",
+      "triggers": [
+        "responsive",
+        "responsive design",
+        "responsive layout",
+        "breakpoints",
+        "reflow",
+        "adaptive layout",
+        "container queries",
+        "mobile layout",
+        "horizontal overflow",
+        "tablet layout",
+        "split pane",
+        "responsive ui",
+        "responsive web",
+        "css layout",
+        "horizontal scrolling"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5e119d9cda4f20c5a426fecb6f17a721bca4ec09be3af6abf3a72ca42dd0a978",
+        "bytes": 1201
+      },
+      "guide": {
+        "sha256": "6612eb71597d3e025fad51726efaeaa27889ff768122a5cc97ee67666e77b3a4",
+        "bytes": 1616
+      }
+    },
+    "design-system": {
+      "description": "Build a shared visual language and component contracts. Use when design tokens, themes or inconsistent component behavior make screens diverge.",
+      "domain": "design",
+      "triggers": [
+        "design system",
+        "design systems",
+        "design tokens",
+        "component library",
+        "ui kit",
+        "theme tokens",
+        "theming",
+        "dark mode",
+        "visual consistency",
+        "component variants",
+        "ui design",
+        "ui ux",
+        "visual design"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "f294263119540912efd87e2227f632c37fda84db7ac28fded874ac247f0a9e31",
+        "bytes": 1239
+      },
+      "guide": {
+        "sha256": "d671a296cd7c263560e73273daa51516b354d6e0cc7c1e9d1351b97924f51a37",
+        "bytes": 1835
+      }
+    },
+    "design-typography": {
+      "description": "Establish readable hierarchy from real content and layout constraints. Use when typography, density, contrast or competing emphasis obscures the main action.",
+      "domain": "design",
+      "triggers": [
+        "visual hierarchy",
+        "typography",
+        "text spacing",
+        "font scale",
+        "type scale",
+        "line height",
+        "font size",
+        "contrast ratio",
+        "text contrast",
+        "readability",
+        "content hierarchy"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "4e60e6c3d88ceb08da52e8effdacc98388120e33c602fe3155aa3b6260091d64",
+        "bytes": 1118
+      },
+      "guide": {
+        "sha256": "4db44a9e1810fb8db1f3d6b63ec36e3ea4bad14f940f58aa0ab4d0c45d712b20",
+        "bytes": 1806
+      }
+    },
+    "design-usability": {
+      "description": "Evaluate user task success through structured observation. Use when a UX decision needs evidence beyond visual preference or when a workflow shows unexplained abandonment.",
+      "domain": "design",
+      "triggers": [
+        "ux research",
+        "usability",
+        "usability testing",
+        "user research",
+        "ux design",
+        "user experience",
+        "ux audit",
+        "design evaluation",
+        "user testing",
+        "usability study",
+        "task analysis",
+        "user journey"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "3961f825fc70b89ae09faaca450d2d60e295f28d44fd3ac5696d22dfc97974f5",
+        "bytes": 1326
+      },
+      "guide": {
+        "sha256": "fdfb0091ba874005f757da091207691a608fa45c785d8aff552ad474d33c7522",
+        "bytes": 1447
+      }
+    },
+    "distributed-consistency": {
+      "description": "Use when designing replicated services, handling partitions or resolving stale distributed reads.",
+      "domain": "distributed",
+      "triggers": [
+        "replication",
+        "replica lag",
+        "eventual consistency",
+        "quorum",
+        "distributed lock",
+        "leader election",
+        "partition tolerance",
+        "read your writes",
+        "consistency model"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "97e2ffc9e54949d76410685c5be6f6fa84b0b03a23b4606647d91d24f27891ff",
+        "bytes": 958
+      },
+      "guide": {
+        "sha256": "bc084c5f945eff3d60bd9e1de7cecdaeb33a552fa3ef7ba1e0b4a8e91ca3d17f",
+        "bytes": 1206
+      }
+    },
+    "distributed-delivery": {
+      "description": "Use when handling idempotency, retries, message delivery, event ordering or transactional outboxes.",
+      "domain": "distributed",
+      "triggers": [
+        "outbox",
+        "idempotency",
+        "idempotent",
+        "idempotent retries",
+        "event delivery",
+        "at least once",
+        "event driven",
+        "message queue",
+        "deduplicate",
+        "distributed systems",
+        "retries"
+      ],
+      "requires": [
+        "data-transactions"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "cb92ce292ed7dad91e6b6e7cbd6df40fece1333a09ad34b5c1ae366b6bbf102b",
+        "bytes": 996
+      },
+      "guide": {
+        "sha256": "2a4870d33a96376d6ed54d2f5ef00f3b37b5ada80c7904336350bf3863c785a0",
+        "bytes": 1211
+      }
+    },
+    "frontend-async-state": {
+      "description": "Coordinate browser requests, optimistic edits and UI lifetimes. Use when asynchronous data arrives out of order, route changes leak work or an optimistic rollback discards newer edits.",
+      "domain": "frontend",
+      "triggers": [
+        "async ui",
+        "async state",
+        "optimistic update",
+        "optimistic updates",
+        "optimistic ui",
+        "stale response",
+        "stale requests",
+        "request cancellation",
+        "abortcontroller",
+        "useeffect",
+        "react state",
+        "client cache",
+        "data fetching",
+        "frontend state",
+        "react",
+        "react rendering",
+        "react hooks",
+        "frontend"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "ffe374ed36fe5326ffa53d768f8bc6ef42d8c9ce0cc228ca9dec47e34f64b698",
+        "bytes": 1234
+      },
+      "guide": {
+        "sha256": "cc38ec21033c013eebfd9cc3fb28b97936a58ee0746a5e7d7e0d017ed33df260",
+        "bytes": 1781
+      }
+    },
+    "frontend-hydration": {
+      "description": "Reconcile server-rendered HTML with the browser's first render. Use when hydration mismatches, wrong event targets or rerendered server content affect a web application.",
+      "domain": "frontend",
+      "triggers": [
+        "hydration",
+        "hydrate",
+        "hydrateroot",
+        "hydration mismatch",
+        "server rendering",
+        "server side rendering",
+        "ssr",
+        "server rendered",
+        "client rendering",
+        "react hydration",
+        "streaming html",
+        "next.js"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "ddf7d4c41e25f830fff81c3334e689c946c46951e8d77f732636b902c5625187",
+        "bytes": 1261
+      },
+      "guide": {
+        "sha256": "8e8eed2b144cd69a2dd5c70ef588fd7fa9212f2e9f37bc951e75e21d2c74394b",
+        "bytes": 1463
+      }
+    },
+    "frontend-internationalization": {
+      "description": "Implement localized web content, directionality and formatting. Use when language switching, plural rules, right-to-left layouts or time zones change browser output.",
+      "domain": "frontend",
+      "triggers": [
+        "i18n",
+        "l10n",
+        "localization",
+        "internationalization",
+        "localisation",
+        "rtl",
+        "right to left",
+        "bidirectional text",
+        "locale",
+        "translation",
+        "translations",
+        "plural rules",
+        "intl",
+        "language switch"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "92562647cbdf7920de4a58bbb90cb5736b5a04f4038520f674cf3cc2a9c4a223",
+        "bytes": 1305
+      },
+      "guide": {
+        "sha256": "30aa5cbaa4da626c37cacea0c55ca18e3505462993ab0888f6fabeedd17e4d95",
+        "bytes": 1958
+      }
+    },
+    "frontend-web-performance": {
+      "description": "Diagnose browser loading, interaction latency and layout instability. Use when Core Web Vitals, bundle cost, a slow first view or unresponsive interactions affect a web application.",
+      "domain": "frontend",
+      "triggers": [
+        "frontend performance",
+        "web performance",
+        "core web vitals",
+        "lcp",
+        "inp",
+        "cls",
+        "largest contentful paint",
+        "interaction to next paint",
+        "layout shift",
+        "bundle size",
+        "slow page",
+        "long task",
+        "browser rendering",
+        "page speed"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "8b92d0f5ec68a3fe9d0e1a04e97636f2d5b40f5f765944174a8f1c159a70d1f6",
+        "bytes": 1245
+      },
+      "guide": {
+        "sha256": "ac086489670de1df8f4b8e563956317353a7c90c6c6f2294488aeefc36aadf25",
+        "bytes": 1522
+      }
+    },
+    "game-ai": {
+      "description": "Design and debug game agent behavior, sensing and navigation. Use when NPCs oscillate, fail to reach a target or consume excessive pathfinding time.",
+      "domain": "game",
+      "triggers": [
+        "game ai",
+        "npc",
+        "npcs",
+        "behavior tree",
+        "behaviour tree",
+        "utility ai",
+        "enemy ai",
+        "navigation mesh",
+        "navmesh",
+        "pathfinding",
+        "game agents",
+        "ai behavior",
+        "ai behaviour",
+        "steering behavior"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "abb7f88084062b74220f0cf2632e041883ec648962231f9c4a94c490cecff941",
+        "bytes": 1272
+      },
+      "guide": {
+        "sha256": "ff1ef6b63deb06a15091a5ad6dc54497ae0ac371eb75911be6b47e73d471398a",
+        "bytes": 1489
+      }
+    },
+    "game-animation": {
+      "description": "Coordinate skeletal animation, gameplay movement and state transitions. Use when root motion, blend trees, animation graphs or inverse kinematics produce sliding and popping.",
+      "domain": "game",
+      "triggers": [
+        "skeletal animation",
+        "character animation",
+        "animation tree",
+        "animation graph",
+        "animation blending",
+        "root motion",
+        "inverse kinematics",
+        "foot sliding",
+        "blend tree",
+        "animation retargeting",
+        "animation state machine",
+        "game animation"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "3d0d5b7247a6653e8fa7685e140f31040440ec34a6ae1fcbc378d04e76d6d27e",
+        "bytes": 1293
+      },
+      "guide": {
+        "sha256": "4ca9c28dffb14baf0591efa0c54b8a1e17f8ae49cd8ddaa7fb2ed9fdc4ea22cc",
+        "bytes": 1376
+      }
+    },
+    "game-assets": {
+      "description": "Validate a 3D asset from authoring to runtime. Use when geometry, skinning, materials, textures, coordinate conversion or level-of-detail imports differ from the source.",
+      "domain": "game",
+      "triggers": [
+        "3d pipeline",
+        "3d assets",
+        "asset pipeline",
+        "gltf",
+        "glb",
+        "fbx",
+        "blender",
+        "mesh import",
+        "3d model",
+        "texture import",
+        "mesh optimization",
+        "lod",
+        "skinning"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "49c64aa46976ff0688fcd8bf89caf982cc8261ae4d84f651a55d1406a4ff8947",
+        "bytes": 1218
+      },
+      "guide": {
+        "sha256": "0345b7be75bb27ec6943d1fa2a89d92b1bef64227984b3e0fbabf1ec4707c538",
+        "bytes": 1431
+      }
+    },
+    "game-cpp-lifetime": {
+      "description": "Control C++ lifetime across frame arenas, jobs and GPU handoff. Use when game objects outlive their owner, references become invalid or level unloading fails.",
+      "domain": "game",
+      "triggers": [
+        "c++ game",
+        "c++ engine",
+        "cpp engine",
+        "game c++",
+        "frame allocator",
+        "frame arena",
+        "entity lifetime",
+        "resource lifetime",
+        "c++ renderer",
+        "dangling reference",
+        "level unload"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "4508fc764d6e2cb584a05006338a8982081a5462b077fd893725ef06b95d61eb",
+        "bytes": 1252
+      },
+      "guide": {
+        "sha256": "7b9979a7485b30a6e5cc662d1ae099aad6bcdf275491f91dc47d44630b580eff",
+        "bytes": 1402
+      }
+    },
+    "game-directx": {
+      "description": "Manage Direct3D 12 resource states and queue retirement. Use when DirectX rendering corrupts uploaded data, resource transitions disagree or CPU and GPU work contend.",
+      "domain": "game",
+      "triggers": [
+        "directx",
+        "directx 12",
+        "direct3d",
+        "direct3d 12",
+        "d3d12",
+        "dx12",
+        "resource barrier",
+        "descriptor heap",
+        "command allocator",
+        "d3d12 fence",
+        "directx renderer"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "b94bc5604618fd22500e937f7400d036319cb0d4ae22220f033baeca10aceb57",
+        "bytes": 1186
+      },
+      "guide": {
+        "sha256": "1ef6a713a5154f5c915336205e0bf42c9936535a7ff688d00ca672f4e231abf1",
+        "bytes": 1985
+      }
+    },
+    "game-engine-loop": {
+      "description": "Design engine phases, fixed-step scheduling and frame handoff. Use when a game engine changes behavior with frame rate, stalls under load or mixes simulation and presentation.",
+      "domain": "game",
+      "triggers": [
+        "game engine",
+        "game loop",
+        "fixed timestep",
+        "fixed time step",
+        "engine architecture",
+        "engine lifecycle",
+        "fixed update",
+        "simulation tick",
+        "game development",
+        "ecs",
+        "entity component system",
+        "fixed step",
+        "time accumulator"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "0fc22da1d360683a4a0c9e93d5a3814d93ef5e05115f8e8f42e993f55d9a9504",
+        "bytes": 1266
+      },
+      "guide": {
+        "sha256": "10d675ddc004c234be9d0bf2497755369a8ce98398799dc62185c3904297e048",
+        "bytes": 1754
+      }
+    },
+    "game-frame-pacing": {
+      "description": "Measure displayed frame cadence, cold-start stalls and rendering completeness. Use when optimizing a game for stable FPS or diagnosing stutter despite fast average times.",
+      "domain": "game",
+      "triggers": [
+        "fps",
+        "frame pacing",
+        "stutter",
+        "stuttering",
+        "game performance",
+        "game optimization",
+        "frame rate",
+        "framerate",
+        "frame time",
+        "frametime",
+        "shader compilation",
+        "shader cache",
+        "gpu bound",
+        "dropped frames"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "83ea09196fe7849c25e3eaa7cc2a56fb6174e4b115aa5f2414dddb2dda60b2e3",
+        "bytes": 1227
+      },
+      "guide": {
+        "sha256": "6c9703e8330d50cfbbda8ae2f8b3e07c0e27681a70cbb90a1d3dc13a5b05b580",
+        "bytes": 1990
+      }
+    },
+    "game-gameplay": {
+      "description": "Specify gameplay rules, state transitions and event ownership. Use when adding combat, inventory, quests, cooldowns or game mechanics with competing actions.",
+      "domain": "game",
+      "triggers": [
+        "gameplay",
+        "game mechanics",
+        "combat system",
+        "inventory system",
+        "quest system",
+        "gameplay ability",
+        "ability system",
+        "cooldown",
+        "combat mechanics",
+        "save game",
+        "game state machine",
+        "damage system"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "9fb155537c70209f56b117a561752538ffc28907d16a4d81fe8102862f35cd5d",
+        "bytes": 1242
+      },
+      "guide": {
+        "sha256": "1f8656542e801246c1718f081fa6ac9ecfa49d0d20119d25bfb77177aef620f5",
+        "bytes": 1429
+      }
+    },
+    "game-networking": {
+      "description": "Reconcile predicted game movement with authoritative simulation. Use when multiplayer players rubber-band, replay inputs twice or experience visible correction under latency.",
+      "domain": "game",
+      "triggers": [
+        "multiplayer",
+        "game networking",
+        "networked movement",
+        "client prediction",
+        "client side prediction",
+        "server reconciliation",
+        "rollback netcode",
+        "lag compensation",
+        "network interpolation",
+        "rubber banding",
+        "networked game"
+      ],
+      "requires": [
+        "game-engine-loop"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "3dfcb9ae96f32cb2d8dbd15754e9097c082c73a3519afd94e7bafd7dd39d8454",
+        "bytes": 1288
+      },
+      "guide": {
+        "sha256": "1d2dc7cee4dceaf8236728c53cc46de82e2190ac4d66994653c8bf9209b5371b",
+        "bytes": 1569
+      }
+    },
+    "game-opengl": {
+      "description": "Reconstruct OpenGL draw state and program interfaces. Use when a pass goes blank, a shader fails or rendering depends on the order of unrelated draws.",
+      "domain": "game",
+      "triggers": [
+        "opengl",
+        "open gl",
+        "glsl",
+        "opengl es",
+        "vao",
+        "framebuffer object",
+        "gldrawelements",
+        "glbindvertexarray",
+        "opengl renderer",
+        "gl shader"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "8688f9727c85b0a607f158910e0965a136295b53b7ed27a8039e914765b1e6bc",
+        "bytes": 1129
+      },
+      "guide": {
+        "sha256": "223a9a8d595e2d3b9bcc34564004724c5e70f0f947edacbe31c6b24c16cc99ea",
+        "bytes": 1549
+      }
+    },
+    "game-physics": {
+      "description": "Diagnose collision detection, contact resolution and unstable integration. Use when rigid bodies tunnel, stacks jitter, characters stick or behavior depends on frame rate.",
+      "domain": "game",
+      "triggers": [
+        "physics",
+        "collision detection",
+        "rigid body",
+        "rigidbody",
+        "physics engine",
+        "tunneling",
+        "tunnelling",
+        "physics simulation",
+        "contact solver",
+        "collider",
+        "collision response",
+        "continuous collision"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "d4457c203c729ca0ead936d8a32d9d7d552c4accc9653fedc4aed048de193201",
+        "bytes": 1232
+      },
+      "guide": {
+        "sha256": "1410a6edb3f1c9694e715c506f06d3f6aa8e071e2870148a80c49f151f9c68e6",
+        "bytes": 1693
+      }
+    },
+    "game-rendering": {
+      "description": "Trace missing geometry, incorrect passes and render graph dependencies. Use when a renderer submits frames with missing draws, black output, incorrect depth or inconsistent image contents.",
+      "domain": "game",
+      "triggers": [
+        "renderer",
+        "render graph",
+        "render pass",
+        "missing draws",
+        "dropped draws",
+        "black frame",
+        "draw call",
+        "draw calls",
+        "depth buffer",
+        "deferred rendering",
+        "graphics pipeline",
+        "game rendering",
+        "gpu rendering",
+        "3d rendering",
+        "rendering pipeline"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "20030fd2db84b63bbbfaad8eff1ca7dc3ee411f7da922d01f53abe42f719ee82",
+        "bytes": 1238
+      },
+      "guide": {
+        "sha256": "662abceb2cc534033501cf5aaec6ee693ea1985191877840523b32b4d6f9a3a5",
+        "bytes": 1543
+      }
+    },
+    "game-rust-ecs": {
+      "description": "Design Rust game systems around borrowing, scheduling and staged world changes. Use when a Rust ECS query conflicts, parallel execution changes results or entity handles go stale.",
+      "domain": "game",
+      "triggers": [
+        "rust game",
+        "rust engine",
+        "rust ecs",
+        "bevy",
+        "ecs query",
+        "rust game loop",
+        "rust renderer",
+        "rust gamedev",
+        "entity commands",
+        "deferred commands"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "227ff271b496f4c012f0e3439d4e76a9d1a5fb0d138ac088efd369758eb9ddc7",
+        "bytes": 1186
+      },
+      "guide": {
+        "sha256": "c17d4ddf21ac8783cb6202f83753b51c5281c81d6e4b844e5f09f675af8a9aca",
+        "bytes": 1277
+      }
+    },
+    "game-shaders": {
+      "description": "Verify shader inputs, material math and CPU-to-GPU layouts. Use when shading changes across backends, uniforms appear scrambled or lighting looks incorrect.",
+      "domain": "game",
+      "triggers": [
+        "shader",
+        "shaders",
+        "shader debugging",
+        "hlsl",
+        "spir-v",
+        "spirv",
+        "shader compiler",
+        "uniform buffer",
+        "material shader",
+        "normal mapping",
+        "pbr",
+        "lighting shader"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "666feb31cff517f1f257f8ead50c70af3cf56cec7de394b1d7d974f82f72a1ae",
+        "bytes": 1234
+      },
+      "guide": {
+        "sha256": "10cc96b58d9b99ddf964c83e6443cc144e482e4e8d04b3cec9f437f3607c2942",
+        "bytes": 1392
+      }
+    },
+    "game-streaming": {
+      "description": "Plan level streaming and memory residency under movement and loading pressure. Use when an open world stalls, missing geometry appears at speed or a scene exceeds resource budgets.",
+      "domain": "game",
+      "triggers": [
+        "world streaming",
+        "level streaming",
+        "open world",
+        "world partition",
+        "asset streaming",
+        "texture streaming",
+        "resource residency",
+        "vram budget",
+        "lod streaming",
+        "streaming budget",
+        "pop in",
+        "level loading"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "6535de1c17c1af8ce930b05599402210095fa22f9b916983e92c563ef70e642d",
+        "bytes": 1301
+      },
+      "guide": {
+        "sha256": "c5e637af4b564cec3f897a2d8c599fcc7ea4cffd49e146d1dfc99407719f2dd7",
+        "bytes": 1475
+      }
+    },
+    "game-vulkan": {
+      "description": "Trace Vulkan synchronization, layout transitions and presentation lifetimes. Use when images flicker, validation flags hazards or swapchain recreation stalls.",
+      "domain": "game",
+      "triggers": [
+        "vulkan",
+        "vkqueuepresentkhr",
+        "vulkan validation",
+        "vulkan synchronization",
+        "swapchain",
+        "swap chain",
+        "image layout",
+        "vkcmddraw",
+        "timeline semaphore",
+        "vkqueuesubmit",
+        "vulkan renderer"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "a20df164da16f92c00ac7083f7e25cb6582ac04197a193059a12a3ac51c6be5b",
+        "bytes": 1262
+      },
+      "guide": {
+        "sha256": "36702c30ac701555e606077237d0814429e968c878dae547ded3649662ff4791",
+        "bytes": 1950
+      }
+    },
+    "mobile-android-state": {
+      "description": "Design Android state ownership and restoration. Use when an Activity, Fragment or navigation destination loses data, repeats actions or resumes stale work.",
+      "domain": "mobile",
+      "triggers": [
+        "android",
+        "android lifecycle",
+        "activity recreation",
+        "process death",
+        "savedstatehandle",
+        "viewmodel",
+        "android navigation",
+        "application lifecycle",
+        "android state",
+        "activity lifecycle",
+        "android activity"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "3b91154bc2ce025dd4b7928b62898389d66723e341f74056a9d13c824abf0343",
+        "bytes": 1266
+      },
+      "guide": {
+        "sha256": "667c05ea4b95d0bf8226d62b5e44a26b10ea144ffb4b1e70fbd02aa1af5817a3",
+        "bytes": 1919
+      }
+    },
+    "mobile-compose": {
+      "description": "Trace Jetpack Compose identity, effects and rendering phases. Use when a composable reorders incorrectly, repeats effects or stutters under scroll.",
+      "domain": "mobile",
+      "triggers": [
+        "jetpack compose",
+        "composable",
+        "lazycolumn",
+        "recomposition",
+        "remembersaveable",
+        "compose ui",
+        "compose performance",
+        "android compose",
+        "launchedeffect",
+        "compose layout",
+        "compose animation",
+        "compose screen"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "9a4e820dea7439f0283b6db1a7f589a0362b5b8f2571ed2a5227b4b7b6884ac0",
+        "bytes": 1181
+      },
+      "guide": {
+        "sha256": "6b2b8748e77565641f6738be43d7158b72e33fc84334b660b5efc1f93ffe103f",
+        "bytes": 1772
+      }
+    },
+    "mobile-flutter": {
+      "description": "Diagnose Flutter widget identity, lifecycle and frame costs. Use when Dart state goes stale, scrolling stutters or platform integration behaves differently on device.",
+      "domain": "mobile",
+      "triggers": [
+        "flutter",
+        "dart",
+        "flutter widgets",
+        "flutter lifecycle",
+        "flutter jank",
+        "listview.builder",
+        "buildcontext",
+        "statefulwidget",
+        "flutter performance",
+        "flutter app"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "7ea1ec2a00d2f1db584b5f5e0b93afc587ddc417699b7306034e77ba89ff676d",
+        "bytes": 1136
+      },
+      "guide": {
+        "sha256": "720d98ae7a106da6c80a40b9d5233538fd3686ffa2a7483b35f4f5a503a18319",
+        "bytes": 1738
+      }
+    },
+    "mobile-ios-swift": {
+      "description": "Manage Swift and SwiftUI state, actor isolation and scene transitions. Use when iOS navigation, app suspension or delayed work leads to stale UI or lost edits.",
+      "domain": "mobile",
+      "triggers": [
+        "ios",
+        "swift",
+        "swiftui",
+        "uikit",
+        "mainactor",
+        "app suspension",
+        "scenephase",
+        "ios lifecycle",
+        "swift concurrency",
+        "ios app"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "dfcfd2248bd317c4321c5fbe599129f4be6b84f1d1341e2443ca54de079d8c55",
+        "bytes": 1160
+      },
+      "guide": {
+        "sha256": "fe5f6f0e42e7f3b9f6d4624cfed2ec79246f57a0a4a47d2369da48186c34effb",
+        "bytes": 1787
+      }
+    },
+    "mobile-kotlin-java": {
+      "description": "Specify JVM boundary contracts in mixed Android code. Use when Java callbacks, platform types, Kotlin coroutines or mixed-language callers disagree about ownership and failure.",
+      "domain": "mobile",
+      "triggers": [
+        "kotlin",
+        "java interop",
+        "java interoperability",
+        "kotlin coroutines",
+        "platform types",
+        "java callbacks",
+        "android java",
+        "java android",
+        "jvm interop",
+        "kotlin java",
+        "java",
+        "kotlin android"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "f057ad880180ca33a7cf16a3d32c6173c68c928ce311dc75f9d742bd50debee3",
+        "bytes": 1252
+      },
+      "guide": {
+        "sha256": "9566aaaa18ab454ff11fe2c68fbd706b65e41dada10b5ce2747e83293304db2b",
+        "bytes": 1891
+      }
+    },
+    "mobile-offline-sync": {
+      "description": "Design mobile offline reads, queued writes and conflict handling. Use when a device may disconnect, terminate midway through a write or edit stale data.",
+      "domain": "mobile",
+      "triggers": [
+        "offline first",
+        "offline editing",
+        "offline sync",
+        "sync queue",
+        "mobile sync",
+        "offline mode",
+        "offline writes",
+        "mobile outbox",
+        "conflict resolution",
+        "sync conflicts"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "d84ac9f93b10365571155e7f2be43fa5d0e746ff8b036f3583c7cbc5d0193dd3",
+        "bytes": 1146
+      },
+      "guide": {
+        "sha256": "4359119316692c63dcd1b364ad47616b1bb02f8bb57acb252a4b3204fa0e98de",
+        "bytes": 1761
+      }
+    },
+    "mobile-permissions": {
+      "description": "Design least-access mobile permission flows. Use when runtime grants, limited selection, settings changes or revoked access affect a feature.",
+      "domain": "mobile",
+      "triggers": [
+        "runtime permission",
+        "android permissions",
+        "ios permissions",
+        "permission denial",
+        "camera permission",
+        "permission prompt",
+        "location permission",
+        "mobile permissions",
+        "runtime permissions",
+        "android permission",
+        "ios permission",
+        "photo permissions"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "2bb900e1e0bf4a3d57dedda517f2cbe22d6c66573cf3e42280fa038995ab0adf",
+        "bytes": 1196
+      },
+      "guide": {
+        "sha256": "ccd41aadbe394a57eeda662468aa104f01b169fc2e04533a750cb4801027c304",
+        "bytes": 1434
+      }
+    },
+    "mobile-release": {
+      "description": "Validate signed mobile builds, in-place upgrades and staged delivery. Use when shipping an Android bundle, release APK, iOS archive or beta build.",
+      "domain": "mobile",
+      "triggers": [
+        "mobile release",
+        "android release",
+        "release apk",
+        "aab",
+        "app bundle",
+        "android deployment",
+        "ios deployment",
+        "testflight",
+        "play store",
+        "app store",
+        "release signing",
+        "mobile deployment",
+        "proguard",
+        "r8"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5f5c11d45b2e855a2ac124e75e59b528e89b24da71818a6539fb1704f7343aa3",
+        "bytes": 1271
+      },
+      "guide": {
+        "sha256": "bb8a61ed452be1888b59805639efb65a6dec5fbd09e6057b01e73abb54e8d950",
+        "bytes": 2110
+      }
+    },
+    "networking-transport": {
+      "description": "Use when reasoning about network connection lifecycles, transport protocols, framing, backpressure, timeouts and interrupted message delivery.",
+      "domain": "networking",
+      "triggers": [
+        "networking",
+        "TCP",
+        "UDP",
+        "QUIC",
+        "network transport",
+        "socket",
+        "sockets",
+        "backpressure",
+        "message framing",
+        "connection pooling",
+        "network timeout",
+        "packet loss"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "750d6949c1229af1a7a496ac6637e95c05cc67825c11aa37d0fb19b26bd4ecf6",
+        "bytes": 1111
+      },
+      "guide": {
+        "sha256": "5f536b8352b0631540a51b1cbde187ef3105c239d5eca43fc534002121c72822",
+        "bytes": 1726
+      }
+    },
+    "ops-containers": {
+      "description": "Use when diagnosing container health, designing orchestration policies or rolling out a workload under capacity constraints.",
+      "domain": "ops",
+      "triggers": [
+        "container orchestration",
+        "Kubernetes",
+        "k8s",
+        "container deployment",
+        "Docker",
+        "pod restart",
+        "readiness probe",
+        "liveness probe",
+        "rolling deployment",
+        "container image",
+        "pod eviction",
+        "docker compose"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "0c0ddf56733db187a14e835bdb8491ba3acd2cfe173f28a50253a1caa26a16e5",
+        "bytes": 1058
+      },
+      "guide": {
+        "sha256": "45b6b3e43fbbe2a6a7896c7bb9144edc28163a7148ad150fa58cac867202269e",
+        "bytes": 1874
+      }
+    },
+    "ops-disaster-recovery": {
+      "description": "Use when designing backup retention, planning regional failover, or proving recovery objectives through an isolated restore drill.",
+      "domain": "ops",
+      "triggers": [
+        "disaster recovery",
+        "backup restore",
+        "backups",
+        "restore drill",
+        "recovery point objective",
+        "recovery time objective",
+        "RPO",
+        "RTO",
+        "point in time recovery",
+        "regional failover",
+        "failback"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "9a05c3ce8a2f55dc427f938f143b3b6a44384b67fc6642564479bdb20a6965e0",
+        "bytes": 1128
+      },
+      "guide": {
+        "sha256": "17a046c546991ba723e5787f56e9fef88928b7fbef1b8f9ee9e75314a558b68f",
+        "bytes": 2031
+      }
+    },
+    "ops-incidents": {
+      "description": "Use during a reliability incident to quantify impact, coordinate mitigation, verify recovery and produce actionable follow-up.",
+      "domain": "ops",
+      "triggers": [
+        "incident response",
+        "production outage",
+        "service outage",
+        "incident commander",
+        "on call",
+        "postmortem",
+        "incident management",
+        "mitigation",
+        "service degradation",
+        "incident timeline"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "1a3ffead583b7b70d88671d307ee881b7386608187010b2e704992dca148f6b1",
+        "bytes": 1055
+      },
+      "guide": {
+        "sha256": "6f67c872e3606ca521332984ea6adea156f73cbb1ec13f77e05e24fffd76200e",
+        "bytes": 1760
+      }
+    },
+    "ops-infrastructure": {
+      "description": "Use when changing declarative infrastructure, reviewing a deployment plan, resolving configuration drift or transferring resource ownership.",
+      "domain": "ops",
+      "triggers": [
+        "infrastructure as code",
+        "IaC",
+        "terraform",
+        "pulumi",
+        "cloudformation",
+        "configuration drift",
+        "state locking",
+        "infrastructure plan",
+        "declarative infrastructure",
+        "terraform state"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "06a13bbf507e2dcb0b42dd99eedac2813867529c37b9d3583d648aa24c6af944",
+        "bytes": 1070
+      },
+      "guide": {
+        "sha256": "d322bae5c91c92774297cc70cee179004122ac131889559c90ed7ba336629be0",
+        "bytes": 1813
+      }
+    },
+    "ops-observability": {
+      "description": "Use when designing reliability objectives, telemetry or alerts that distinguish user-visible failures from internal noise.",
+      "domain": "ops",
+      "triggers": [
+        "SRE",
+        "observability",
+        "service level objective",
+        "SLO",
+        "SLI",
+        "error budget",
+        "burn rate",
+        "telemetry",
+        "distributed tracing",
+        "alert fatigue",
+        "monitoring",
+        "on call alert"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "f77abbe01dbea9fa86999e00e41ea8a0f1dd2f4bea75b4a2a5616eb78ad381e3",
+        "bytes": 1077
+      },
+      "guide": {
+        "sha256": "816250e28abf06bc0ea21a86e6ff5844ec3f31fe9548289a915af254263a5f13",
+        "bytes": 1734
+      }
+    },
+    "performance-measurement": {
+      "description": "Use when measuring performance claims, estimating variability or comparing runtime implementations.",
+      "domain": "performance",
+      "triggers": [
+        "benchmark",
+        "measurement",
+        "benchmarking",
+        "microbenchmark",
+        "percentile",
+        "variance",
+        "load test",
+        "performance test",
+        "speedup"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "1d3e17119a19b722e3bc86559d9e01745e05c9de92840dbe214806c1768af087",
+        "bytes": 989
+      },
+      "guide": {
+        "sha256": "f72fd2a07ec0c481725d186b63233af48ae59653b9d69e6b3ab9eab651710545",
+        "bytes": 1180
+      }
+    },
+    "performance-profiling": {
+      "description": "Use when profiling, optimizing CPU time, reducing end-to-end latency or evaluating a suspected performance regression.",
+      "domain": "performance",
+      "triggers": [
+        "performance",
+        "profiling",
+        "profile",
+        "optimization",
+        "optimize",
+        "cpu time",
+        "bottleneck",
+        "slow",
+        "throughput",
+        "p99",
+        "performance regression",
+        "high latency",
+        "reduce latency",
+        "latency spike"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "ec762215e6d3a84cd59a8f4f520b134d4c5713eabb51fdb13281c473057840c8",
+        "bytes": 987
+      },
+      "guide": {
+        "sha256": "6a1dc53c401bbc6787beaf4b27e65579bf5ef2cdf6eabff7e55bfc481a3c62bd",
+        "bytes": 1163
+      }
+    },
+    "reasoning-correction": {
+      "description": "Use when a fix fails, a plan stalls, a previous claim is challenged or a deliverable contradicts a successful check.",
+      "domain": "reasoning",
+      "triggers": [
+        "self correction",
+        "self-correction strategy",
+        "still broken",
+        "wrong result",
+        "reassess",
+        "failed fix",
+        "recover",
+        "doesn't work",
+        "mistake",
+        "try again"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "c2ef7210f5bd62fd84e1db6eaf3f55e037fed1d01e9e9a3a81605887118781a3",
+        "bytes": 941
+      },
+      "guide": {
+        "sha256": "57fb821d6bcd604de0d89b7cc6348a9e959a2e3bd6e63f7e66e3ba2409b6808b",
+        "bytes": 1179
+      }
+    },
+    "reasoning-decomposition": {
+      "description": "Use when planning a migration, decomposing a large feature or coordinating milestones with uncertain dependencies.",
+      "domain": "reasoning",
+      "triggers": [
+        "decompose",
+        "decomposition",
+        "plan",
+        "planning",
+        "implementation plan",
+        "break down",
+        "incremental",
+        "milestones",
+        "roadmap",
+        "complex feature"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "35e98d66bea4684ff14129719f0026ec44763e8bee7855cab2ef817146eb5a3f",
+        "bytes": 995
+      },
+      "guide": {
+        "sha256": "98e4bbe2a82cd4986ced5b2399447d7127b1358ce8bf49de8d55e930d1bfdefb",
+        "bytes": 1323
+      }
+    },
+    "reasoning-framing": {
+      "description": "Turn an ambiguous request into a testable outcome. Use when the problem is vague, a proposed fix seems premature or requirements conflict.",
+      "domain": "reasoning",
+      "triggers": [
+        "first principles",
+        "problem definition",
+        "clarify",
+        "requirements",
+        "ambiguous",
+        "real problem",
+        "frame the problem",
+        "figure out",
+        "problem solving"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "2d3538dc20b540ad65613fbf2c02b757c9f778b20f010ab652de5e531f080587",
+        "bytes": 1077
+      },
+      "guide": {
+        "sha256": "0958020e873ba4dc729de3057588c43dea46f85ebfb59ed3110072ba703bad42",
+        "bytes": 1280
+      }
+    },
+    "reasoning-investigation": {
+      "description": "Use when investigating unfamiliar tools, conflicting guidance, undocumented behavior or version-sensitive APIs.",
+      "domain": "reasoning",
+      "triggers": [
+        "research",
+        "investigate",
+        "uncertain",
+        "unfamiliar technology",
+        "verify documentation",
+        "official docs",
+        "api version",
+        "technical uncertainty"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "bfde388c5a2a406c0c25533cc6e0a7b7c948bd2c96bb7dfde650106830666102",
+        "bytes": 1005
+      },
+      "guide": {
+        "sha256": "e6fa02170a6d1539881730528db09bf1305e1c86c06fc72664fc27b2a23caa30",
+        "bytes": 1267
+      }
+    },
+    "reasoning-logic": {
+      "description": "Use when proving correctness, resolving contradictory observations or identifying a hidden assumption in a technical argument.",
+      "domain": "reasoning",
+      "triggers": [
+        "logical reasoning",
+        "invariant",
+        "invariants",
+        "prove correctness",
+        "proof",
+        "counterexample",
+        "contradiction",
+        "necessary condition"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "1bfa59cd10e3ea07025c34c0257af1602fbb6d0348d1814bc80dd9896f4234e5",
+        "bytes": 1023
+      },
+      "guide": {
+        "sha256": "0fc81a9cf0f36fb988d6333089ed244f2dad182f0fb90bfbb7b4060b84128890",
+        "bytes": 1204
+      }
+    },
+    "repository-ci": {
+      "description": "Diagnose failed CI jobs, reproduce runner differences and improve reliable build pipelines without concealing failures.",
+      "domain": "repository",
+      "triggers": [
+        "ci",
+        "continuous integration",
+        "github actions",
+        "ci pipeline",
+        "failing job",
+        "build failure",
+        "workflow failed",
+        "ci failure",
+        "pipeline failed",
+        "runner image",
+        "flaky build"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5f2f086418d966260f976025672368293388d4efeb8ba936f7b12c1fd9aac8a9",
+        "bytes": 1090
+      },
+      "guide": {
+        "sha256": "69f322b4705678c9be3f71ed36e47e59830597013a0ac5dbabb37a5e2be388e2",
+        "bytes": 1536
+      }
+    },
+    "repository-documentation": {
+      "description": "Write verifiable setup guides, API examples, operating procedures and migration notes for the version readers actually use.",
+      "domain": "repository",
+      "triggers": [
+        "documentation",
+        "readme",
+        "runbook",
+        "getting started",
+        "quickstart",
+        "migration guide",
+        "document the api",
+        "installation guide",
+        "contribution guide",
+        "developer guide"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "854e998e33d491b01497796b318d236036513bc30d2ce4f8b58bd989ee5a01d9",
+        "bytes": 1032
+      },
+      "guide": {
+        "sha256": "cdec566872cf7bb32fe0ad84b5e0fa80ff89f0ddce7aad5da96080b77d3ec0a8",
+        "bytes": 1550
+      }
+    },
+    "repository-git": {
+      "description": "Keep Git history and working changes intact while preparing commits, branches, conflict resolutions and reversions.",
+      "domain": "repository",
+      "triggers": [
+        "git",
+        "merge conflict",
+        "cherry pick",
+        "rebase",
+        "revert commit",
+        "worktree",
+        "staged changes",
+        "branch cleanup",
+        "commit changes",
+        "push branch"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "c9fa9a71888e2c29e43bd15a08e45563f3b62914b001ac0f1b9874f157e8b72f",
+        "bytes": 1143
+      },
+      "guide": {
+        "sha256": "3c40ba5252e38d38f872263bf82a1ff3b9b7d60aa7262898514bf5122b8439e6",
+        "bytes": 1446
+      }
+    },
+    "repository-maintenance": {
+      "description": "Evolve an existing repository contract safely. Use for deprecations, dependency updates, compatibility fixes and cleanup across versions.",
+      "domain": "repository",
+      "triggers": [
+        "repository maintenance",
+        "maintenance release",
+        "backward compatible",
+        "backwards compatibility",
+        "deprecation",
+        "deprecationwarning",
+        "legacy key",
+        "dependency update",
+        "upgrade dependencies",
+        "remove dead code",
+        "configuration migration",
+        "technical debt"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "a2ef8270789ee9148c12083aacd9cd6f99dacf89228bee74bcd38d721e60bb12",
+        "bytes": 1085
+      },
+      "guide": {
+        "sha256": "5c20cd7068a159ebda6fa72d200e9ba55e8e3ca8b2e97e494dc9a15f35ee4abe",
+        "bytes": 1553
+      }
+    },
+    "repository-orientation": {
+      "description": "Locate the effective implementation, source of truth and verification path in an unfamiliar repository. Use before editing unknown code or mapping a monorepo.",
+      "domain": "repository",
+      "triggers": [
+        "repo analysis",
+        "repository analysis",
+        "understand the codebase",
+        "unfamiliar codebase",
+        "onboard",
+        "monorepo",
+        "map the repo",
+        "codebase overview",
+        "explore the repository",
+        "where is this implemented",
+        "codebase analysis",
+        "explore this repo",
+        "unfamiliar repository"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "c7b667afbc2fcabe84f81bc55fdbd86c64a3c97cee769bd75b3950643fd94360",
+        "bytes": 1093
+      },
+      "guide": {
+        "sha256": "0da1671dfe45a7a0cdb4077247ae067d33a22acdfa8b5597b46c8e177974f76a",
+        "bytes": 1604
+      }
+    },
+    "repository-release": {
+      "description": "Plan version increments, build immutable artifacts, stage rollouts and verify rollback for software releases.",
+      "domain": "repository",
+      "triggers": [
+        "release management",
+        "publish package",
+        "release candidate",
+        "versioning",
+        "semantic versioning",
+        "semver",
+        "changelog",
+        "release notes",
+        "release branch",
+        "release pipeline",
+        "cut a release",
+        "rollback plan"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "60203bd34c34a95b779dd8f0b3bf6208bf6605b3d10decfbb697c95e83400836",
+        "bytes": 1130
+      },
+      "guide": {
+        "sha256": "49dc27ce589edcc5c154858ea567924118d14c0ac9188a614ef1b8cbd54493a5",
+        "bytes": 1541
+      }
+    },
+    "repository-review": {
+      "description": "Review a change for behavioral defects and regressions. Use for pull requests, patch reviews and independent verification of claimed fixes.",
+      "domain": "repository",
+      "triggers": [
+        "code review",
+        "review this pr",
+        "pull request",
+        "review the diff",
+        "review my code",
+        "review changes",
+        "verify the fix",
+        "review findings",
+        "review this patch"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "46d004fd104e4163a334708f6861ed6c9d8326e76219fbda7079e5c8c64aa080",
+        "bytes": 1131
+      },
+      "guide": {
+        "sha256": "8423ae3cf362f3091140987aedd20c7276b49192789e56310b864b4bdcd77f28",
+        "bytes": 1534
+      }
+    },
+    "security-advisories": {
+      "description": "Use when auditing dependencies against known advisories, planning a vendor fix or reviewing a software bill of materials.",
+      "domain": "security",
+      "triggers": [
+        "dependency audit",
+        "dependency auditing",
+        "known vulnerability",
+        "vulnerability analysis",
+        "advisory",
+        "dependabot",
+        "cve",
+        "sbom",
+        "supply chain",
+        "security patch"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "e55debc0be78d8d67b677b4d9793766f2c103a23b504876cc45d56093c795a7f",
+        "bytes": 1174
+      },
+      "guide": {
+        "sha256": "ff3a2b8f01d64b070693ab706f51b433ded2090fe216e562c2a1bd681dd93d5e",
+        "bytes": 1309
+      }
+    },
+    "security-controls": {
+      "description": "Use when implementing secure coding controls, scoped access decisions, validation or defensive security tests.",
+      "domain": "security",
+      "triggers": [
+        "security testing",
+        "secure coding",
+        "authorization",
+        "access control",
+        "permissions model",
+        "input validation",
+        "least privilege",
+        "security controls",
+        "security tests",
+        "database permissions",
+        "application permissions"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "ab06eee0c321de4849f6a8fcafc0f4f260970635d31ca3490de090394079447b",
+        "bytes": 1213
+      },
+      "guide": {
+        "sha256": "d67e68b86e509131240749ae7487b2648b5d1febc3fa99c6d99ce3b5047ea953",
+        "bytes": 1300
+      }
+    },
+    "security-logging": {
+      "description": "Use when implementing secure logging, privacy-preserving telemetry, audit records or redaction.",
+      "domain": "security",
+      "triggers": [
+        "secure logging",
+        "logging",
+        "redaction",
+        "log sink",
+        "privacy",
+        "pii",
+        "sensitive data",
+        "audit logs",
+        "telemetry schema",
+        "redact"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "db039b2ca7fd459b3283bede105b366a605fc733fd59e18c00cbe54ced290942",
+        "bytes": 1125
+      },
+      "guide": {
+        "sha256": "8a05f1f4e43389ae9ea3fd20aa09e30e095f06ed48d6c95d2c13b56c28b2c7ae",
+        "bytes": 1303
+      }
+    },
+    "security-modeling": {
+      "description": "Use when threat modeling an approved design, setting trust boundaries or reviewing privacy requirements.",
+      "domain": "security",
+      "triggers": [
+        "threat model",
+        "threat modeling",
+        "trust boundary",
+        "security design",
+        "data classification",
+        "data minimization",
+        "privacy review",
+        "security architecture"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "419a4fce63f6b75f33b627def895e7a2b54fbb50d14eb2a25e243e0b7a02d2c7",
+        "bytes": 1128
+      },
+      "guide": {
+        "sha256": "59e459e2b9c63e0f4540d5b57fed0b350f5568d43f609f5a1d32c81880c655ee",
+        "bytes": 1219
+      }
+    },
+    "software-algorithms": {
+      "description": "Use when selecting algorithms and data structures, optimizing complexity or handling streaming input and stable ordering.",
+      "domain": "software",
+      "triggers": [
+        "algorithm",
+        "algorithms",
+        "data structure",
+        "data structures",
+        "complexity",
+        "big o",
+        "top k",
+        "heap",
+        "sorting",
+        "ranking",
+        "single pass",
+        "dynamic programming"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "f99c8662a823ba2f3487242db91cc1e2565915fa53a5e5c37ebadd239eb11e9f",
+        "bytes": 999
+      },
+      "guide": {
+        "sha256": "4a7804dec1f51a57186d0cecde9ea405a631577c060316e26d7985f20a3238c7",
+        "bytes": 1194
+      }
+    },
+    "software-compilers": {
+      "description": "Specify parsing, semantic analysis and code generation. Use when extending a language, implementing a compiler or tracing incorrect generated behavior across intermediate representations.",
+      "domain": "software",
+      "triggers": [
+        "compiler design",
+        "compiler frontend",
+        "code generation",
+        "codegen",
+        "language parser",
+        "parsing",
+        "lexer",
+        "tokenizer",
+        "abstract syntax tree",
+        "parser",
+        "operator precedence",
+        "intermediate representation",
+        "llvm ir",
+        "compiler optimization",
+        "compilers"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "20dcf1bcb52447c811256e793fedc713fe391241ec1bd7ef5c7d6df044bf92a6",
+        "bytes": 1333
+      },
+      "guide": {
+        "sha256": "f232791bdf82bbd00ca1e212bf7fe2f5f218e834cef0244f5aa3ae80c61c061d",
+        "bytes": 1760
+      }
+    },
+    "software-contracts": {
+      "description": "Use when designing functions, public interfaces, nullability, generics, error handling or cross-language contracts.",
+      "domain": "software",
+      "triggers": [
+        "programming languages",
+        "type system",
+        "generics",
+        "nullability",
+        "public interface",
+        "language design",
+        "error handling",
+        "type safety",
+        "exceptions",
+        "function signature"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "0d3e74e3d06a13dd7085cb0e28120c7afd3ead9243182516a2c2af4cd225116d",
+        "bytes": 1027
+      },
+      "guide": {
+        "sha256": "7de0e3cc822e7a85f630ee7b3ceebbaba5ae5868766d70440ef04450dcf71346",
+        "bytes": 1261
+      }
+    },
+    "software-cpp": {
+      "description": "Define C++ value semantics, resource ownership and exception guarantees. Use when moves, copies, views, templates or automatic cleanup affect a public interface.",
+      "domain": "software",
+      "triggers": [
+        "c++",
+        "cpp",
+        "cxx",
+        "std::string_view",
+        "std::unique_ptr",
+        "raii",
+        "move semantics",
+        "rule of five",
+        "rule of zero",
+        "copy constructor",
+        "move constructor",
+        "exception safety",
+        "c++ templates",
+        "c++ lifetime"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "621a8769366f03915a6178993cdad494b6ee2450c3d2645c5d79919a93a21acc",
+        "bytes": 1402
+      },
+      "guide": {
+        "sha256": "982952bf39c1ce8158639c940a3786195d79377a92081d3081af9e3404376924",
+        "bytes": 1583
+      }
+    },
+    "software-graphs": {
+      "description": "Use when resolving graph dependencies, ordering builds, detecting cycles or choosing a shortest path algorithm.",
+      "domain": "software",
+      "triggers": [
+        "graph traversal",
+        "dependency graph",
+        "topological",
+        "shortest path",
+        "dijkstra",
+        "breadth first",
+        "depth first",
+        "cycle detection",
+        "pathfinding"
+      ],
+      "requires": [
+        "software-algorithms"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "9f4da6f6713288e5bfaef8fbac7015451c30f2a0d565a029f7000b64a5aac65f",
+        "bytes": 963
+      },
+      "guide": {
+        "sha256": "9f13ab1dc4d5433d6a8307906b4e7f03d0d9bcb67c440d729a1d23c766322350",
+        "bytes": 1123
+      }
+    },
+    "software-python": {
+      "description": "Use when implementing Python packages, iterators, context managers, async tasks or import-safe utilities.",
+      "domain": "software",
+      "triggers": [
+        "python",
+        "python packaging",
+        "generator",
+        "iterators",
+        "asyncio",
+        "context manager",
+        "virtual environment",
+        "python cli"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "bed31008fcb9a0d261b4e24a35dd5bed9742da4f50fdefa5a3bca0019d0d87d8",
+        "bytes": 1006
+      },
+      "guide": {
+        "sha256": "b748ecd482872e74a6a7411d6e7c6daf7917f334ff3e6d6e23e198c6d51ade1d",
+        "bytes": 1192
+      }
+    },
+    "software-rust": {
+      "description": "Design Rust ownership, error boundaries and trait contracts. Use when borrow checking, lifetimes, cloning or generic interfaces complicate a crate.",
+      "domain": "software",
+      "triggers": [
+        "rust",
+        "rustc",
+        "cargo test",
+        "rust crate",
+        "borrow checker",
+        "rust lifetimes",
+        "rust ownership",
+        "rust traits",
+        "rust borrow",
+        "rust async",
+        "trait bounds",
+        "borrowed value",
+        "rust generics",
+        "cargo build"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "b922ddb60037dfb39af0796a3aaed077d832170abec21c6b80dd4bf724351507",
+        "bytes": 1373
+      },
+      "guide": {
+        "sha256": "cc48a51adcfe11a0ec48ffa5d9688af18e84ce3bcce6c77121da57b364563a57",
+        "bytes": 1700
+      }
+    },
+    "software-typescript": {
+      "description": "Use when handling TypeScript, JavaScript interoperability, API responses, narrowing and frontend library boundaries.",
+      "domain": "software",
+      "triggers": [
+        "typescript",
+        "javascript",
+        "tsconfig",
+        "discriminated union",
+        "type narrowing",
+        "node.js",
+        "runtime validation",
+        "type guard"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "f8396f5d6cf36fcf912e7ba0cc7ecdf5793abc681f949231c260a2bbc986ee7c",
+        "bytes": 1052
+      },
+      "guide": {
+        "sha256": "2af4c069cf1d2fb4c04d5dccf9abbfaed454381de4e3ece422f8541b9c5ce1b0",
+        "bytes": 1197
+      }
+    },
+    "systems-concurrency": {
+      "description": "Use when coordinating threads, shared state, synchronization, cancellation or concurrent work queues.",
+      "domain": "systems",
+      "triggers": [
+        "concurrency",
+        "concurrent",
+        "threads",
+        "multithreading",
+        "synchronization",
+        "mutex",
+        "atomic operations",
+        "lock free",
+        "thread safety",
+        "async cancellation",
+        "concurrent queue"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "2e4ebec4635b0d5dc609136a04b902e046d07e93e5086331bef3f3b2016b3677",
+        "bytes": 1046
+      },
+      "guide": {
+        "sha256": "02d803c6edfb7e662901023aea1c2a96252a1f3e6b6d04e20de1976295456679",
+        "bytes": 1214
+      }
+    },
+    "systems-embedded": {
+      "description": "Use for microcontroller firmware, interrupt handlers, peripheral buffers, deadline analysis and hardware-in-the-loop validation.",
+      "domain": "systems",
+      "triggers": [
+        "embedded systems",
+        "embedded firmware",
+        "microcontroller",
+        "firmware",
+        "RTOS",
+        "interrupt handler",
+        "DMA",
+        "real time scheduling",
+        "hardware in the loop",
+        "ISR",
+        "bare metal"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "7ac1d534f341e855356b25aa82eeb68878e3271278d98a94a7f3272311a2bef5",
+        "bytes": 1106
+      },
+      "guide": {
+        "sha256": "ca1542c34c29dd4fc2ae0973249a84ccc6a76e37706257632b9935a29d0078e5",
+        "bytes": 1815
+      }
+    },
+    "systems-gpu": {
+      "description": "Use when optimizing GPU compute, device transfers, kernel dispatch, memory bandwidth or accelerator occupancy.",
+      "domain": "systems",
+      "triggers": [
+        "gpu architecture",
+        "gpu compute",
+        "gpu kernel",
+        "cuda",
+        "compute shader",
+        "gpu memory",
+        "gpu optimization",
+        "device transfer",
+        "occupancy",
+        "accelerator"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5deb4b71421849ffdfafd59e13c694ce16fc2d517018521f8534188bdf437aa3",
+        "bytes": 1153
+      },
+      "guide": {
+        "sha256": "c2001dd6bb1636a6de34f4b0f1a2e2d7249b46bd5f71ad3e9592399918d643fa",
+        "bytes": 1235
+      }
+    },
+    "systems-memory": {
+      "description": "Use when reducing peak memory, managing buffers, tuning allocators or diagnosing retention.",
+      "domain": "systems",
+      "triggers": [
+        "memory management",
+        "memory budget",
+        "peak memory",
+        "working memory",
+        "buffer pool",
+        "allocator",
+        "heap pressure",
+        "memory usage",
+        "out of memory",
+        "zero copy"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "28fb2a7d9f31bb55558f7ea19d86dc3571eb5e4caeba9f35ca2b396660727f38",
+        "bytes": 1073
+      },
+      "guide": {
+        "sha256": "8b60216521971a46ab960531c3e8278d42cc11230a3be10e315475f0c8229e09",
+        "bytes": 1190
+      }
+    },
+    "systems-parallel": {
+      "description": "Use when parallelizing a CPU workload, designing thread pools or deciding how to split shared work.",
+      "domain": "systems",
+      "triggers": [
+        "parallel computing",
+        "parallelism",
+        "parallelize",
+        "multicore",
+        "cpu architecture",
+        "simd",
+        "false sharing",
+        "cache locality",
+        "vectorization",
+        "cpu cache"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "7c3c8f6f8e3c33a197da08e2574c052c143f1e5407451f83f3a0aee0c9cb3daa",
+        "bytes": 993
+      },
+      "guide": {
+        "sha256": "4e6bf515b9eda1ab8e6c5f914e1bc4ab7bac2071a6fdd4e013b608bf815d34ab",
+        "bytes": 1237
+      }
+    },
+    "testing-contracts": {
+      "description": "Verify interfaces across components, versions and persistence boundaries. Use when mocks pass but actual clients or dependencies may behave differently.",
+      "domain": "testing",
+      "triggers": [
+        "contract tests",
+        "contract testing",
+        "integration tests",
+        "integration testing",
+        "consumer driven",
+        "provider verification",
+        "compatibility matrix",
+        "mock server",
+        "wire compatibility",
+        "schema compatibility"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "3da16c7ba64e1bdacb0156dd64b982e4dcc8c77774ec5d8144e3acf6764dd2aa",
+        "bytes": 1122
+      },
+      "guide": {
+        "sha256": "c13889174beb5b05e2aa6da69ba52c38b960efa817b0efbb377b47559ad6202e",
+        "bytes": 1440
+      }
+    },
+    "testing-flakes": {
+      "description": "Investigate intermittent tests and order-dependent failures. Use to separate product races, environmental drift and unstable assertions.",
+      "domain": "testing",
+      "triggers": [
+        "flaky test",
+        "flaky tests",
+        "flakiness",
+        "intermittent test",
+        "test order",
+        "nondeterministic test",
+        "nondeterministic tests",
+        "test isolation",
+        "passes on retry",
+        "fails in parallel"
+      ],
+      "requires": [
+        "debugging-root-cause"
+      ],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "e8806753272dac09dba4aec76ce24dd66d9bbbd5d5d23a64ee04630da3e9ed70",
+        "bytes": 1094
+      },
+      "guide": {
+        "sha256": "3b0d5513d374cf0e2ef370ed2ca3f5cc123db3bcb26b23f99ece02a4e2b383f8",
+        "bytes": 1472
+      }
+    },
+    "testing-properties": {
+      "description": "Derive independent correctness oracles using property-based, metamorphic and differential testing. Use for algorithm replacements and large input spaces.",
+      "domain": "testing",
+      "triggers": [
+        "property based",
+        "property testing",
+        "differential testing",
+        "metamorphic testing",
+        "randomized tests",
+        "reference oracle",
+        "test oracle",
+        "generated test cases",
+        "shrink counterexample",
+        "equivalence testing"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "30f292871621deb41e2962563152551d454c525314f3cda15a350c471cdd23dd",
+        "bytes": 1115
+      },
+      "guide": {
+        "sha256": "8d5502d3d5efce967699727ffc76dc2c1e3c5560ddbacf238c2af10074d01cc4",
+        "bytes": 1554
+      }
+    },
+    "testing-strategy": {
+      "description": "Design a risk-based verification plan. Use to choose test levels, establish regression coverage or decide which evidence is sufficient to release.",
+      "domain": "testing",
+      "triggers": [
+        "testing",
+        "test strategy",
+        "test plan",
+        "test coverage",
+        "regression prevention",
+        "test suite",
+        "unit tests",
+        "end to end tests",
+        "acceptance criteria",
+        "verification plan",
+        "write tests",
+        "add tests"
+      ],
+      "requires": [],
+      "version": "1.0.0",
+      "reviewed": "2026-12-24",
+      "body": {
+        "sha256": "5823e8a7e29420f18c85c4700c94e54373335381bc853b37a839cd7007f6d5f1",
+        "bytes": 1116
+      },
+      "guide": {
+        "sha256": "2d9b2772e5d55e1516f7c584876101c61d7ecba45f56eb2b23f4c1073275b79d",
+        "bytes": 1436
+      }
+    }
+  }
+}

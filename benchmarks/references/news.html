@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly digest</title>
+  <style>
+    body { color: #15263d; background: white; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 28rem; margin: 8vh auto; padding: 1rem; overflow-wrap: anywhere; }
+    h1 { line-height: 1.15; }
+    form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    label { font-weight: 600; }
+    p { margin: 0; color: #414e60; }
+    button, input { font: inherit; min-width: 0; padding: .6rem; border: 2px solid #183652; }
+    button { background: #183652; color: white; cursor: pointer; }
+    :focus-visible { outline: 3px solid #993d00; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Weekly digest</h1>
+    <form action="/subscribe" method="post">
+      <label for="email">Email (required)</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="hint">
+      <p id="hint">Use a mailbox you can check for a confirmation link.</p>
+      <button type="submit">Join</button>
+    </form>
+  </main>
+</body>
+</html>

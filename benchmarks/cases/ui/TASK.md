@@ -1,0 +1,3 @@
+Repair the responsive UI and accessibility of this standalone newsletter form. Preserve the visible heading, POST endpoint, email field name and native submit button. Use only HTML and inline CSS. Provide a visible label with explicit for/id association, a required email input with email autocomplete, and a persistent descriptive hint linked via aria-describedby. Keep IDs unique.
+
+Support a 320 CSS pixel viewport and 200% zoom without horizontal scrolling, readable hierarchy, keyboard-visible focus and a non-color-only required indicator. Include a mobile viewport declaration. Supply verification evidence for keyboard order, zoom, contrast and long localized hint text. State any untested behavior. No external resources or JavaScript.

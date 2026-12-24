@@ -1,0 +1,3 @@
+Optimize CPU time and working memory of the performance-critical top_k(rows, k) ranking function. Input is a single-pass stream of (identifier, score) pairs. Scores are integers of either sign. Identifiers are opaque and may repeat. Preserve input order for ties without comparing identifiers. Return the highest scores first as a list of original pairs, including all rows when fewer than k exist.
+
+For k <= 0 return an empty list without touching the stream. Retain O(k) rows with O(n log(k+1)) time for positive k. Justify complexity and report a reproducible measurement on at least 10000 rows, recording interpreter and parameters.

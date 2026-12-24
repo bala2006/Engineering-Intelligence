@@ -1,0 +1,3 @@
+Debug an asynchronous search race condition. `Search.start(query)` is called before a network request, returning an opaque token. Completion receives that token, rows and an optional error object. Preserve both callbacks and the public state fields. Only the latest issued request can finish, even when queries repeat or responses arrive out of order. A duplicate terminal callback must do nothing.
+
+New requests clear the error and keep prior rows visible during loading. Success replaces rows and clears errors. Failure keeps the previous successful rows and exposes the error. Explain a minimal failing schedule and add a deterministic regression test without sleeps.
