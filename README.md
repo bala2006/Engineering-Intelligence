@@ -8,7 +8,7 @@ Give an agent this instruction, replacing PROJECT with an existing directory.
 
 > Install Engineering Intelligence from https://github.com/bala2006/Engineering-Intelligence in PROJECT. Use feat/master-registry until merged. Inspect the revision, README and src/install.rs before building. Identify your host, preview a project-local install, preserve existing instructions, install and verify. Read the installed master and policy. Show a metadata search and one chosen skill. Report whether a fresh session picked up the instructions.
 
-Use Git and Rust 1.85+ with Cargo and the platform linker. The checkout builds without network dependencies. On Windows use PowerShell and append .exe to the executable path if needed. Pin a reviewed commit before deploying.
+Supported deployment targets are Windows and Linux. Use Git and Rust 1.85+ with Cargo and the platform linker. The checkout builds without network dependencies. On Windows use PowerShell and append .exe to the executable path if needed. Pin a reviewed commit before deploying.
 
 ```sh
 git clone --branch feat/master-registry https://github.com/bala2006/Engineering-Intelligence.git

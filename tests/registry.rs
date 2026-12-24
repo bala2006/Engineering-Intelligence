@@ -79,3 +79,28 @@ fn drift_fails_only_when_a_document_is_requested() {
     assert!(registry::run(&folder, &["discover".into()]).is_ok());
     assert!(registry::run(&folder, &["get".into(), "software-rust".into()]).is_err());
 }
+
+#[test]
+fn change_domain_after_an_unhelpful_page() {
+    let backend = query("discover --domain backend").unwrap();
+    let contains_delivery = |page: &Value| {
+        page.get("candidates")
+            .unwrap()
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v.get("id").and_then(Value::as_str) == Some("distributed-delivery"))
+    };
+    assert!(!contains_delivery(&backend));
+    assert!(contains_delivery(
+        &query("search --query delivery").unwrap()
+    ));
+    let bundle = query("get distributed-delivery").unwrap();
+    assert!(
+        bundle
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|item| item.get("id").and_then(Value::as_str) == Some("distributed-delivery"))
+    );
+}

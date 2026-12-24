@@ -13,7 +13,7 @@ impl Scratch {
     pub fn new() -> io::Result<Self> {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let base = env::temp_dir();
-        // macOS reaches this folder through a link. Windows tools reject resolved verbatim paths.
+        // Resolve linked temporary directories on Linux. Windows tools reject verbatim paths.
         let base = if cfg!(windows) {
             base
         } else {
