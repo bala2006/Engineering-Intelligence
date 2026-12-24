@@ -10,7 +10,12 @@ use std::{
     path::Path,
 };
 
-const OPS: [(&str, &str, &str); 9] = [
+const OPS: [(&str, &str, &str); 10] = [
+    (
+        "shortlist",
+        "Rank brief cross-domain candidates by search terms. Use next as start.",
+        "query active start limit budget",
+    ),
     (
         "master",
         "Read the Engineering Intelligence policy and master instructions",
@@ -60,7 +65,7 @@ fn schema((op, desc, fields): &(&str, &str, &str)) -> Value {
                     ("items", object([("type", "string".into())])),
                     ("minItems", 1usize.into()),
                 ]),
-                "page" | "limit" | "budget" => {
+                "page" | "limit" | "budget" | "start" => {
                     object([("type", "integer".into()), ("minimum", 1usize.into())])
                 }
                 _ => object([("type", "string".into())]),
@@ -86,7 +91,10 @@ fn schema((op, desc, fields): &(&str, &str, &str)) -> Value {
                 ("additionalProperties", false.into()),
                 (
                     "required",
-                    fields.split_whitespace().filter(|&s| s == "ids").collect(),
+                    fields
+                        .split_whitespace()
+                        .filter(|&s| s == "ids" || (*op == "shortlist" && s == "query"))
+                        .collect(),
                 ),
             ]),
         ),
@@ -127,7 +135,7 @@ fn call(root: &Path, params: &Value) -> Result<Value, &'static str> {
                         });
                     }
                 }
-                "budget" | "limit" | "page" => args.push(format!(
+                "budget" | "limit" | "page" | "start" => args.push(format!(
                     "--{key}={}",
                     item.as_i64()
                         .filter(|n| *n > 0)
@@ -242,6 +250,29 @@ pub fn serve(root: &Path) -> io::Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn shortlist_accepts_numeric_cursor_and_skips_retained_ids() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let params=json::parse(r#"{"name":"ei_shortlist","arguments":{"query":"graph Rust traversal","start":2,"limit":1,"active":["software-rust"]}}"#).unwrap();
+        let result = call(root, &params).unwrap();
+        let text = result.get("content").unwrap().as_array().unwrap()[0]
+            .get("text")
+            .unwrap()
+            .as_str()
+            .unwrap();
+        let parsed = json::parse(text).unwrap();
+        let items = parsed
+            .get("data")
+            .unwrap()
+            .get("candidates")
+            .unwrap()
+            .as_object()
+            .unwrap();
+        assert_eq!(items.len(), 1);
+        assert_ne!(items[0].0, "software-rust");
+        assert_ne!(items[0].0, "software-graphs");
+    }
+
+    #[test]
     fn handshake_and_read_only_tools() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
         let mut state = State::default();
@@ -277,11 +308,12 @@ mod tests {
                 .as_array()
                 .unwrap()
                 .len(),
-            9
+            10
         );
         for name in [
             "master",
             "stats",
+            "shortlist",
             "search",
             "discover",
             "metadata",
@@ -291,7 +323,9 @@ mod tests {
             "validate",
             "uninstall",
         ] {
-            let args = if ["master", "stats", "search", "discover"].contains(&name) {
+            let args = if name == "shortlist" {
+                r#"{"query":"retries outbox"}"#
+            } else if ["master", "stats", "search", "discover"].contains(&name) {
                 "{}"
             } else {
                 r#"{"ids":["software-rust"]}"#

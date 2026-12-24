@@ -16,6 +16,7 @@ Usage: ei COMMAND [OPTIONS]
 Agent registry (JSON):
   master           print entrypoint, policy and master instructions
   mcp              serve read-only tools over stdio
+  registry shortlist --query TERMS [--active ID] [--start N] [--limit N]
   registry stats | discover | search [--domain NAME] [--query TEXT] [--tag TAG]
       [--page N] [--limit N]
   registry metadata | resolve | get | references | validate ID ...

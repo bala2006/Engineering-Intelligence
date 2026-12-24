@@ -33,6 +33,7 @@ pub fn run(root: &Path, raw: &[String]) -> Result<String, Failure> {
         .split_first()
         .ok_or_else(|| usage("expected registry operation"))?;
     let options: &[&str] = match op.as_str() {
+        "shortlist" => &["query", "active", "limit", "start", "budget"],
         "discover" | "search" => &["domain", "query", "tag", "limit", "page", "budget"],
         "get" | "references" => &["active", "budget"],
         "validate" => &["version", "budget"],
@@ -44,6 +45,7 @@ pub fn run(root: &Path, raw: &[String]) -> Result<String, Failure> {
     let c = catalog::load(root)?;
     let ids = &a.positionals;
     let data = match op.as_str() {
+        "shortlist" => crate::shortlist::candidates(&c, &a, budget)?,
         "stats" => {
             a.at_most(0)?;
             object([

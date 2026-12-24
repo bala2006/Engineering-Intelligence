@@ -195,34 +195,42 @@ pub fn closure<'a>(
     skills: &Skills,
     roots: impl IntoIterator<Item = &'a String>,
 ) -> Result<Vec<String>, String> {
-    fn visit(
-        skills: &Skills,
-        name: &str,
-        stack: &mut Vec<String>,
-        done: &mut Vec<String>,
-    ) -> Result<(), String> {
-        if done.iter().any(|known| known == name) {
-            return Ok(());
-        }
-        let repeated = stack.iter().any(|open| open == name);
-        stack.push(name.to_owned());
-        if repeated {
-            return Err(format!("cycle: {}", stack.join(" -> ")));
-        }
-        let skill = skills
-            .get(name)
-            .ok_or_else(|| format!("unknown skill: {name}"))?;
-        for dependency in &skill.meta.requires {
-            visit(skills, dependency, stack, done)?;
-        }
-        stack.pop();
-        done.push(name.to_owned());
-        Ok(())
-    }
-
+    // One cursor per ancestor keeps pending work bounded by depth even on dense DAGs.
+    let mut path: Vec<(&str, std::slice::Iter<'_, String>)> = Vec::new();
+    let mut active = HashSet::new();
+    let mut emitted = HashSet::new();
     let mut done = Vec::new();
-    for name in roots {
-        visit(skills, name, &mut Vec::new(), &mut done)?;
+    for root in roots {
+        let mut next = Some(root);
+        loop {
+            if let Some(name) = next.take() {
+                let (key, skill) = skills
+                    .get_key_value(name)
+                    .ok_or_else(|| format!("unknown skill: {name}"))?;
+                let id = key.as_str();
+                if !emitted.contains(id) {
+                    if !active.insert(id) {
+                        let trace = path
+                            .iter()
+                            .map(|(id, _)| *id)
+                            .chain([id])
+                            .collect::<Vec<_>>();
+                        return Err(format!("cycle: {}", trace.join(" -> ")));
+                    }
+                    path.push((id, skill.meta.requires.iter()));
+                }
+            }
+            let Some((id, children)) = path.last_mut() else {
+                break;
+            };
+            next = children.next();
+            if next.is_none() {
+                active.remove(*id);
+                emitted.insert(*id);
+                done.push((*id).to_owned());
+                path.pop();
+            }
+        }
     }
     Ok(done)
 }

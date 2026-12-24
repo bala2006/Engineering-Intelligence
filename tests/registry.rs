@@ -104,3 +104,104 @@ fn change_domain_after_an_unhelpful_page() {
             .any(|item| item.get("id").and_then(Value::as_str) == Some("distributed-delivery"))
     );
 }
+
+#[test]
+fn shortlist_crosses_domains_without_selecting_or_repeating() {
+    let page = query("shortlist --query outbox --query idempotency --query offline").unwrap();
+    let entries = page.get("candidates").unwrap().as_object().unwrap();
+    assert!(entries.iter().any(|(id, _)| id == "mobile-offline-sync"));
+    assert!(entries.iter().any(|(id, _)| id == "distributed-delivery"));
+    assert!(
+        entries
+            .iter()
+            .all(|(_, summary)| summary.as_str().unwrap().len() < 350)
+    );
+    let again =
+        query("shortlist --query OFFLINE --query outbox --query idempotency --query outbox")
+            .unwrap();
+    assert_eq!(page, again);
+    let remaining = query("shortlist --query outbox --active distributed-delivery").unwrap();
+    assert!(
+        remaining
+            .get("candidates")
+            .unwrap()
+            .get("distributed-delivery")
+            .is_none()
+    );
+    assert!(
+        query("shortlist --query missingnonsense")
+            .unwrap()
+            .get("candidates")
+            .unwrap()
+            .as_object()
+            .unwrap()
+            .is_empty()
+    );
+    assert!(query("shortlist --query outbox --active invalid").is_err());
+    assert!(query("shortlist").is_err());
+}
+
+#[test]
+fn budget_paging_is_lossless_and_title_collisions_do_not_promote_languages() {
+    let all = query("shortlist --query graph --query traversal --query Rust --limit 12").unwrap();
+    let expected = all.get("candidates").unwrap().as_object().unwrap();
+    assert_eq!(expected[0].0, "software-graphs");
+    let mut actual = Vec::new();
+    let mut start = 1;
+    loop {
+        let page = query(&format!(
+            "shortlist --query graph --query traversal --query Rust --budget 460 --start {start}"
+        ))
+        .unwrap();
+        actual.extend_from_slice(page.get("candidates").unwrap().as_object().unwrap());
+        let Some(next) = page.get("next").unwrap().as_i64() else {
+            break;
+        };
+        assert!(next > start);
+        start = next;
+    }
+    assert_eq!(actual, expected);
+    assert!(query("shortlist --query graph --budget 120").is_err());
+}
+
+#[test]
+fn deep_registry_preserves_order_and_first_failure() {
+    std::thread::Builder::new()
+        .stack_size(256 * 1024)
+        .spawn(|| {
+            let template = catalog::load(Path::new(env!("CARGO_MANIFEST_DIR")))
+                .unwrap()
+                .skills["software-graphs"]
+                .clone();
+            let mut skills = catalog::Skills::new();
+            for n in 0..50000 {
+                let mut skill = template.clone();
+                skill.meta.triggers.clear();
+                skill.meta.requires = if n == 49999 {
+                    vec![]
+                } else {
+                    vec![(n + 1).to_string()]
+                };
+                skills.insert(n.to_string(), skill);
+            }
+            let roots = ["0".to_owned(), "42".to_owned()];
+            let order = catalog::closure(&skills, &roots).unwrap();
+            assert_eq!(order.len(), 50000);
+            assert!(
+                order
+                    .iter()
+                    .rev()
+                    .enumerate()
+                    .all(|(i, id)| *id == i.to_string())
+            );
+            skills.get_mut("1").unwrap().meta.requires = vec!["2".into(), "unknown".into()];
+            skills.get_mut("2").unwrap().meta.requires = vec!["1".into()];
+            assert_eq!(
+                catalog::closure(&skills, &roots).unwrap_err(),
+                "cycle: 0 -> 1 -> 2 -> 1"
+            );
+        })
+        .unwrap()
+        .join()
+        .unwrap();
+}
