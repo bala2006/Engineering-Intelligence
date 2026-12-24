@@ -1,0 +1,21 @@
+[package]
+name = "engineering-intelligence"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+default-run = "ei"
+
+[[bin]]
+name = "ei"
+path = "src/main.rs"
+
+[lib]
+name = "engineering_intelligence"
+path = "src/lib.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

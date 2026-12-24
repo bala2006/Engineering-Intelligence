@@ -1,5 +1,13 @@
 # Engineering Intelligence · progress and agent handoff
 
+## Current paused checkpoint — 24 December 2026
+
+Work stopped immediately at the user's request. The user has since authorized publishing this checkpoint as a draft PR. The in-progress Rust migration remains incomplete and is not ready to merge or release.
+
+Fresh pre-publication verification: `cargo fmt --all -- --check` and `cargo clippy --offline --all-targets` succeeded; `cargo test --offline --no-fail-fast` passed all 53 tests. A prior differential run against the Python baseline processed 23,329 requests; its repeat run reported no plan, text or judged-page differences. Unicode word splitting still differs for 19 code points.
+
+Remaining work before merge: finish the migration and its repository documentation/CI as scoped; obtain the interrupted skill reviews and held-out routing evaluation artifacts; perform the clean-clone audit; and resolve the known Unicode word-splitting differences. Do not treat the draft PR as a completed migration or release.
+
 ## Start here
 
 **Status — paused after the 24 December 2026 development checkpoint.** The library has 100 skills and 100 worked guides. The central open question is whether another agent can use each one to make a better engineering decision on a new problem. No release tag or independent expert approval exists. Initial version fields are metadata.
