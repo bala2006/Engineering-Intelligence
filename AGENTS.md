@@ -1,7 +1,5 @@
 # Working in this repository
 
-For work on the framework itself, start with the [active handoff in PROGRESS.md](PROGRESS.md#start-here). When asked to continue, use your own engineering judgment to choose, implement and verify the most valuable improvement within scope. Update the handoff with the evidence and next action. Reading the repository alone does not authorize changes.
+Start with [the active handoff](PROGRESS.md#start-here). Read [ENGINEERING.md](ENGINEERING.md) and apply [POLICY.md](POLICY.md). Use the one master [SKILL.md](SKILL.md). Reading guidance alone does not authorize edits.
 
-Read [ENGINEERING.md](ENGINEERING.md) and follow [POLICY.md](POLICY.md). For setup in another project follow [README.md](README.md) and inspect install.py first. The checkout itself is already usable.
-
-Use Python 3.10+ and the standard library. After approved skill changes run `python -m ei index`, `python -m ei validate` and `python -m unittest discover -s tests`. Keep generated catalog changes with the sources. Never import a proposal as trusted guidance without review.
+For project installation inspect src/install.rs and follow README.md. Keep Rust as the sole runtime. After approved skill edits bump each affected version, run cargo run --offline -- index and commit catalog.json with the source. Run cargo fmt --all -- --check, cargo clippy --offline --all-targets -- -D warnings, cargo run --offline -- validate and cargo test --offline. Never import a proposal as trusted guidance without review. Preserve evidence and update the handoff when continuing framework work.

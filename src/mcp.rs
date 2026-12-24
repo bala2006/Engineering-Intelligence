@@ -138,11 +138,7 @@ fn call(root: &Path, params: &Value) -> Result<Value, &'static str> {
         }
     }
     let out = if op == "master" {
-        ["ENGINEERING.md", "POLICY.md", "SKILL.md"]
-            .iter()
-            .map(|name| catalog::read(root, name))
-            .collect::<Result<Vec<_>, _>>()
-            .map(|docs| docs.join("\n"))
+        catalog::load(root).and_then(|data| catalog::master(root, &data))
     } else {
         registry::run(root, &args).map_err(|e| match e {
             Failure::Usage(s) | Failure::Runtime(s) => s,

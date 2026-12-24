@@ -199,10 +199,9 @@ impl Suite {
         Ok(sha256::hex(digests.as_bytes()))
     }
 
-    pub fn load_context(&self, exercise: &Exercise) -> Result<Load, String> {
-        let task = self.task(exercise)?;
+    pub fn load_context(&self, _exercise: &Exercise) -> Result<Load, String> {
         let mut command = Command::new(&self.loader);
-        command.args(["load", "--", &task]);
+        command.arg("master");
         let start = Instant::now();
         let output = process::output(&mut command, Duration::from_secs(30))
             .map_err(|error| describe(&self.loader, &error))?;

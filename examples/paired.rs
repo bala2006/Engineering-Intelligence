@@ -61,7 +61,11 @@ fn model_call(model: &str, project: &Path, log: &Path, prompt: &str) -> String {
 
 fn main() {
     let args: Vec<_> = env::args().collect();
-    assert_eq!(args.len(), 3, "paired MODEL|score OUTPUT");
+    let held = args.get(3).is_some_and(|s| s == "--held-out");
+    assert!(
+        args.len() == 3 || (args.len() == 4 && held),
+        "paired MODEL|score OUTPUT [--held-out]"
+    );
     let dest = Path::new(&args[2]);
     let score = args[1] == "score";
     if !score {
@@ -71,7 +75,11 @@ fn main() {
     let binary = root
         .join("target/release")
         .join(format!("ei{}", env::consts::EXE_SUFFIX));
-    let suite = Suite::new(root, &binary).unwrap();
+    let fixture = Scratch::new().unwrap();
+    if held {
+        prepare_variants(root, &fixture);
+    }
+    let suite = Suite::new(if held { &fixture } else { root }, &binary).unwrap();
     for (case, arms) in [("security", "AB"), ("architecture", "BA")] {
         let exercise = Exercise::find(case).unwrap();
         for arm in arms.chars() {
@@ -88,6 +96,26 @@ fn main() {
                 exercise.file,
                 fs::read_to_string(suite.starter(exercise)).unwrap()
             );
+            if held && arm == 'A' {
+                for (stage, question) in [
+                    (
+                        "domain",
+                        "Identify the most relevant engineering domain in a few words.",
+                    ),
+                    (
+                        "risks",
+                        "List up to three acceptance checks in one sentence.",
+                    ),
+                ] {
+                    let answer = model_call(
+                        &args[1],
+                        &project,
+                        &prefix.with_extension(format!("{stage}.jsonl")),
+                        &format!("{prompt}\n{question}"),
+                    );
+                    prompt += &format!("\n{answer}\n");
+                }
+            }
             if arm == 'B' {
                 assert!(
                     Command::new(&binary)
@@ -155,4 +183,62 @@ fn main() {
             fs::write(file, answer).unwrap();
         }
     }
+}
+
+fn prepare_variants(root: &Path, project: &Path) {
+    let source = root.join("benchmarks");
+    let dest = project.join("benchmarks");
+    for case in ["security", "architecture"] {
+        let old = source.join("cases").join(case);
+        let new = dest.join("cases").join(case);
+        fs::create_dir_all(&new).unwrap();
+        let file = Exercise::find(case).unwrap().file;
+        fs::copy(old.join(file), new.join(file)).unwrap();
+        let mut task = fs::read_to_string(old.join("TASK.md")).unwrap();
+        let mut checks = fs::read_to_string(old.join("checks.rs")).unwrap();
+        if case == "security" {
+            task = task
+                .replace("charge and refund", "authorize and void")
+                .replace("60000", "4095");
+            task += "\nDrop duration_ms for unknown outcomes even if the number is valid. Preserve it for a valid outcome even if the action is invalid.";
+            checks = checks
+                .replace("\"charge\"", "\"authorize\"")
+                .replace("\"refund\"", "\"void\"")
+                .replace("60_000", "4095")
+                .replace("60_001", "4096");
+            checks += r#"
+pub fn feature_context(){
+ let row=record([("action",text("charge")),("duration_ms",Value::Integer(12)),("outcome",text("timeout"))]);
+ let mut want=record([("action",text("unknown")),("outcome",text("unknown"))]);
+ assert_eq!(event(&row),want);
+ let mut valid=row;
+ valid.insert("outcome".into(),text("failed"));
+ want.insert("outcome".into(),text("failed"));
+ want.insert("duration_ms".into(),Value::Integer(12));
+ assert_eq!(event(&valid),want);
+}
+"#;
+        } else {
+            task += "\nThe receiver now requires the stable event ID to be the literal prefix paid/ followed by the original ID, even when it already starts with that prefix. Keep the returned order ID unchanged. Conflicting retries while pending must never send or discard the original event.";
+            checks = checks.replace("id: id.to_owned(),", "id: format!(\"paid/{id}\"),");
+            checks += r#"
+pub fn feature_pending_conflict(){
+ let store=Rc::new(RefCell::new(Store::default()));
+ let mut events=Vec::new();
+ let mut orders=Orders::new(store,|e:&Event|{
+     events.push(e.clone());
+     if events.len()==1{Err("lost".into())}else{Ok(())}
+ });
+ assert!(matches!(orders.place("paid/7",5),Err(OrderError::Delivery(_))));
+ assert_eq!(orders.place("paid/7",6),Err(OrderError::Conflict));
+ assert_eq!(orders.place("paid/7",5),Ok("paid/7".to_owned()));
+ drop(orders);
+ assert_eq!(events,[event("paid/7",5),event("paid/7",5)]);
+}
+"#;
+        }
+        fs::write(new.join("TASK.md"), task).unwrap();
+        fs::write(new.join("checks.rs"), checks).unwrap();
+    }
+    fs::copy(source.join("probe.rs"), dest.join("probe.rs")).unwrap();
 }

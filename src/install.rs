@@ -435,19 +435,7 @@ impl Setup {
             String::from_utf8(output.stdout).map_err(|error| error.to_string())
         };
         run(&["validate"])?;
-        let master = fs::read_to_string(self.target.join(RUNTIME).join("SKILL.md"))
-            .map_err(|e| e.to_string())?;
-        if ![
-            "name: engineering-intelligence",
-            "POLICY.md",
-            "registry discover",
-            "registry get",
-        ]
-        .iter()
-        .all(|key| master.contains(key))
-        {
-            return Err("invalid master skill".into());
-        }
+        run(&["master"])?;
         let candidates = json::parse(&run(&[
             "registry",
             "discover",
@@ -496,7 +484,7 @@ impl Setup {
     }
 
     /// Never replaces an existing path, even if another setup wins a race.
-    fn write(&self, path: &Path, data: &[u8]) -> Result<(), String> {
+    fn create_file(&self, path: &Path) -> Result<fs::File, String> {
         let full = self.target.join(path);
         let mut options = OpenOptions::new();
         options.write(true).create_new(true);
@@ -504,10 +492,7 @@ impl Setup {
         if path == Path::new(BINARY) {
             std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o755);
         }
-        options
-            .open(&full)
-            .and_then(|mut file| file.write_all(data))
-            .map_err(|error| describe(&full, &error))
+        options.open(&full).map_err(|error| describe(&full, &error))
     }
 
     fn create(
@@ -528,8 +513,9 @@ impl Setup {
                 if self.state(path)? != Kind::Missing {
                     return Err(format!("{} appeared during setup", path.display()));
                 }
+                let mut file = self.create_file(path)?;
                 written.push((path, data));
-                self.write(path, data)?;
+                file.write_all(data).map_err(|e| describe(path, &e))?;
             }
             Ok(())
         };
@@ -629,10 +615,11 @@ impl Setup {
         // The record and its folder go last, so that a repeated call can finish the work.
         let (record, files) = installed.files.split_first().ok_or("Nothing to remove")?;
         let mut removed: Files = Vec::new();
-        for (path, data) in files.iter().rev() {
+        for (path, data) in files.iter().rev().chain([record]) {
             if let Err(error) = self.remove(path, data) {
                 for (path, data) in removed.iter().rev() {
-                    self.write(path, data)
+                    self.create_file(path)
+                        .and_then(|mut f| f.write_all(data).map_err(|e| describe(path, &e)))
                         .map_err(|lost| format!("{error}. Could not restore {lost}"))?;
                 }
                 return Err(error);
@@ -641,7 +628,7 @@ impl Setup {
         }
         let folders = installed.directories.iter().rev().map(PathBuf::as_path);
         self.remove_empty(folders.filter(|path| *path != Path::new(RUNTIME)));
-        self.remove(&record.0, &record.1)?;
+
         self.remove_empty([Path::new(RUNTIME)]);
         println!("Removed {count} managed files from {target}.");
         Ok(())

@@ -14,6 +14,7 @@ const HELP: &str = concat!(
 Usage: ei COMMAND [OPTIONS]
 
 Agent registry (JSON):
+  master           print entrypoint, policy and master instructions
   mcp              serve read-only tools over stdio
   registry stats | discover | search [--domain NAME] [--query TEXT] [--tag TAG]
       [--page N] [--limit N]
@@ -81,6 +82,10 @@ fn run(raw: &[String]) -> Result<u8, Failure> {
     }
     let (command, rest) = raw.split_first().ok_or_else(|| usage("choose a command"))?;
     match command.as_str() {
+        "master" if rest.is_empty() => {
+            let root = catalog::root()?;
+            emit(&catalog::master(&root, &catalog::load(&root)?)?, 0)
+        }
         "mcp" if rest.is_empty() => {
             engineering_intelligence::mcp::serve(&catalog::root()?).map_err(|e| e.to_string())?;
             Ok(0)
