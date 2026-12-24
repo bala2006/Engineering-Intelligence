@@ -68,7 +68,11 @@ pub fn words(text: &str) -> Vec<String> {
         rest = &rest[start..];
         let latin = rest.starts_with(is_latin);
         let mut end = rest
-            .find(|ch: char| !alphanumeric(ch) || is_latin(ch) != latin)
+            // Keep attached non-Latin alphabetic signs (e.g. Devanagari vowel signs).
+            // They cannot start a word or absorb an adjacent Latin trigger.
+            .find(|ch: char| {
+                is_latin(ch) != latin || !(alphanumeric(ch) || (!latin && ch.is_alphabetic()))
+            })
             .unwrap_or(rest.len());
         if rest[end..].starts_with("++") {
             end += 2;

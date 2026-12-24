@@ -229,7 +229,8 @@ fn a_failed_removal_restores_what_was_already_deleted() {
     let setup = fixture.setup();
     setup.install("cursor", false).unwrap();
     let locked = fixture.runtime("skills/debugging-root-cause");
-    let Some(lock) = lock(&locked.join("SKILL.md"), &locked) else {
+    let file = locked.join("SKILL.md");
+    let Some(lock) = lock(&file, &locked) else {
         eprintln!("skipped: this account may delete files from read-only folders");
         return;
     };
